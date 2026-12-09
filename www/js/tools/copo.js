@@ -27,25 +27,28 @@ function switchCopoTab(tab) {
 // ================= RENDERERS =================
 function renderCOPO() {
     return `
-        <div class="flex items-center justify-between mb-5 mt-2">
-            <div class="flex items-center gap-2">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-blue-600 dark:text-blue-400">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                    <path d="M12 22V12M9 10.5L12 9l3 1.5"/>
-                </svg>
-                <h1 class="text-xl font-bold tracking-tight text-gray-800 dark:text-gray-100">CO-PO Calculator</h1>
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="m3-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-semibold tracking-tight" style="color: var(--on-surface);">CO-PO Calculator</h1>
             </div>
-            <div class="flex p-1 bg-gray-100/50 dark:bg-black/20 rounded-2xl backdrop-blur-md border border-gray-200 dark:border-white/10 shadow-inner">
-                <button onclick="switchCopoTab('input')" class="px-3 py-1 rounded-xl text-sm font-bold transition-all duration-200 ${copoMode === 'input' ? 'bg-white dark:bg-[#1e293b] text-blue-600 dark:text-blue-400 shadow-sm border border-gray-100 dark:border-gray-700' : 'bg-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}">
+            <div class="flex p-1 rounded-full" style="background-color: var(--surface-container); border: 1px solid var(--outline-variant);">
+                <button onclick="switchCopoTab('input')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+                    style="${copoMode === 'input' ? 'background-color: var(--primary); color: var(--on-primary);' : 'color: var(--on-surface-variant);'}">
                     Input
                 </button>
-                <button onclick="switchCopoTab('output')" class="px-3 py-1 rounded-xl text-sm font-bold transition-all duration-200 ${copoMode === 'output' ? 'bg-white dark:bg-[#1e293b] text-blue-600 dark:text-blue-400 shadow-sm border border-gray-100 dark:border-gray-700' : 'bg-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}">
+                <button onclick="switchCopoTab('output')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+                    style="${copoMode === 'output' ? 'background-color: var(--primary); color: var(--on-primary);' : 'color: var(--on-surface-variant);'}">
                     Analyze
                 </button>
             </div>
         </div>
 
-        <div class="flex gap-3 mb-5">
+        <div class="flex gap-2.5 mb-4">
             <button onclick="switchCopo('mid1')" 
                 class="flex-1 btn ${currentCopo === 'mid1' ? '' : 'btn-secondary'}">
                 Mid 1
@@ -57,8 +60,8 @@ function renderCOPO() {
         </div>
 
         ${copoMode === "input"
-            ? renderCopoInput(currentCopo === "mid1" ? "Midterm -1" : "Midterm -2", currentCopo)
-            : renderCopoOutput(currentCopo === "mid1" ? "Midterm -1" : "Midterm -2", currentCopo)
+            ? renderCopoInput(currentCopo === "mid1" ? "Midterm - 1" : "Midterm - 2", currentCopo)
+            : renderCopoOutput(currentCopo === "mid1" ? "Midterm - 1" : "Midterm - 2", currentCopo)
         }
     `;
 }
@@ -76,34 +79,37 @@ function renderCopoInput(title, key) {
     let totalMax = data.reduce((a, b) => a + b.max, 0);
 
     return `
-        <div class="card">
-            <div class="flex justify-between items-center">
-                <h2>${title}</h2>
-                <button onclick="toggleMaxEdit()" class="btn-secondary btn text-sm py-1">
+        <div class="card p-4">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-base font-semibold" style="color: var(--on-surface);">${title}</h2>
+                <button onclick="toggleMaxEdit()" class="btn-secondary text-xs py-1.5 px-3.5" style="min-height: 36px;">
                     ${isMaxEdit ? "Save Max" : "Edit Max"}
                 </button>
             </div>
 
+            <div class="space-y-2.5">
             ${data.map((d, i) => `
-                <div class="grid grid-cols-3 gap-2 mt-2 items-center">
-                    <span>CO ${i + 1}</span>
+                <div class="grid grid-cols-3 gap-2 items-center py-1.5" style="border-bottom: 1px solid var(--outline-variant);">
+                    <span class="text-sm font-semibold" style="color: var(--on-surface);">CO ${i + 1}</span>
                     ${isMaxEdit ? `
-                        <input type="number" class="input w-20" value="${d.max}" min="1" onfocus="this.select()" oninput="updateMax('${key}',${i},this)">
+                        <input type="number" class="input w-full text-center tabular-nums" value="${d.max}" min="1" onfocus="this.select()" oninput="updateMax('${key}',${i},this)">
                     ` : `
-                        <span>${d.max}</span>
+                        <span class="text-xs font-medium tabular-nums text-center" style="color: var(--on-surface-variant);">Max: ${d.max}</span>
                     `}
-                    <input type="number" class="input w-20" value="${d.val}" data-prev="${d.val}" oninput="validateCopo('${key}',${i},this)">
-                    <p id="err-${key}-${i}" class="text-red-400 text-xs hidden col-span-3"></p>
+                    <input type="number" class="input w-full text-center tabular-nums font-semibold" value="${d.val}" data-prev="${d.val}" oninput="validateCopo('${key}',${i},this)">
+                    <p id="err-${key}-${i}" class="text-red-500 text-xs hidden col-span-3"></p>
                 </div>
             `).join("")}
-
-            <div class="mt-3">
-                Total: <span id="total-${key}">${totalVal}/${totalMax}</span>
             </div>
 
-            <div class="flex gap-2 mt-3">
+            <div class="mt-4 p-3 rounded-2xl flex items-center justify-between text-xs font-semibold" style="background-color: var(--surface-container);">
+                <span style="color: var(--on-surface-variant);">Total Score</span>
+                <span id="total-${key}" class="text-sm tabular-nums" style="color: var(--primary);">${totalVal}/${totalMax}</span>
+            </div>
+
+            <div class="flex gap-2.5 mt-4">
                 <button onclick="calculateCopo()" class="btn flex-1">Submit</button>
-                <button onclick="clearCopo('${key}')" class="btn-secondary btn flex-1">Clear</button>
+                <button onclick="clearCopo('${key}')" class="btn-secondary flex-1">Clear</button>
             </div>
         </div>
     `;
@@ -115,29 +121,40 @@ function renderCopoOutput(title, key) {
     let totalMax = data.reduce((a, b) => a + b.max, 0);
 
     return `
-        <div class="card p-4">
-            <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">${title} Analysis</h2>
+        <div class="card-primary-tonal p-4 mb-4 flex items-center justify-between">
+            <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80" style="color: var(--primary);">Attainment Summary</div>
+                <h2 class="text-base font-bold mt-0.5">${title}</h2>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl text-right" style="background-color: var(--stat-chip-bg);">
+                <div class="text-[10px] font-semibold uppercase opacity-75">Total</div>
+                <div class="text-lg font-bold tabular-nums">${totalVal} / ${totalMax}</div>
+            </div>
+        </div>
 
-            <div class="overflow-x-auto mb-3">
+        <div class="card p-4">
+            <h2 class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--on-surface-variant);">Breakdown</h2>
+
+            <div class="overflow-x-auto rounded-2xl mb-3" style="border: 1px solid var(--outline-variant);">
                 <table class="w-full text-xs text-left">
                     <thead>
-                        <tr class="border-b border-slate-200 dark:border-slate-700/80 text-[11px] font-extrabold uppercase text-slate-400">
-                            <th class="py-2">Outcome</th>
-                            <th class="py-2 text-right">Marks</th>
-                            <th class="py-2 text-right">Attainment</th>
-                            <th class="py-2 text-right">Contribution</th>
+                        <tr class="text-[11px] font-semibold uppercase" style="background-color: var(--surface-container); color: var(--on-surface-variant); border-bottom: 1px solid var(--outline-variant);">
+                            <th class="py-2.5 px-3">Outcome</th>
+                            <th class="py-2.5 px-3 text-right">Marks</th>
+                            <th class="py-2.5 px-3 text-right">Attainment</th>
+                            <th class="py-2.5 px-3 text-right">Contribution</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
+                    <tbody class="font-medium">
                         ${data.map((d, i) => {
                             let attain = (d.val / d.max) * 100 || 0;
                             let contrib = (d.val / totalVal) * 100 || 0;
                             return `
-                                <tr class="text-slate-700 dark:text-slate-200">
-                                    <td class="py-2.5 font-bold text-blue-600 dark:text-blue-400">CO ${i + 1}</td>
-                                    <td class="py-2.5 text-right font-mono">${d.val}/${d.max}</td>
-                                    <td class="py-2.5 text-right font-mono font-bold ${attain >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}">${attain.toFixed(1)}%</td>
-                                    <td class="py-2.5 text-right font-mono">${contrib.toFixed(1)}%</td>
+                                <tr style="border-top: 1px solid var(--outline-variant); color: var(--on-surface);">
+                                    <td class="py-2.5 px-3 font-semibold" style="color: var(--primary);">CO ${i + 1}</td>
+                                    <td class="py-2.5 px-3 text-right tabular-nums">${d.val}/${d.max}</td>
+                                    <td class="py-2.5 px-3 text-right tabular-nums font-semibold" style="color: ${attain >= 50 ? 'var(--primary)' : 'var(--tertiary)'};">${attain.toFixed(1)}%</td>
+                                    <td class="py-2.5 px-3 text-right tabular-nums">${contrib.toFixed(1)}%</td>
                                 </tr>
                             `;
                         }).join("")}
@@ -145,12 +162,7 @@ function renderCopoOutput(title, key) {
                 </table>
             </div>
 
-            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 font-bold text-xs">
-                <span>Total Score</span>
-                <span class="font-mono text-sm text-blue-600 dark:text-blue-400">${totalVal} / ${totalMax}</span>
-            </div>
-
-            <button onclick="copoMode='input'; copoTab='input'; render()" class="btn mt-3 w-full">Edit Marks</button>
+            <button onclick="copoMode='input'; copoTab='input'; render()" class="btn mt-2 w-full">Edit Marks</button>
         </div>
     `;
 }

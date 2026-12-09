@@ -25,14 +25,14 @@ function renderProfiles() {
     let html = `
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2.5">
-                <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" class="text-blue-600 dark:text-blue-400">
-                    <path d="M31,26c-0.6,0-1-0.4-1-1V12c0-0.6,0.4-1,1-1s1,0.4,1,1v13C32,25.6,31.6,26,31,26z"/>
-                    <g><path d="M16,21c-0.2,0-0.3,0-0.5-0.1l-15-8C0.2,12.7,0,12.4,0,12s0.2-0.7,0.5-0.9l15-8c0.3-0.2,0.6-0.2,0.9,0l15,8 c0.3,0.2,0.5,0.5,0.5,0.9s-0.2,0.7-0.5,0.9l-15,8C16.3,21,16.2,21,16,21z"/></g>
-                    <path d="M17.4,22.6C17,22.9,16.5,23,16,23s-1-0.1-1.4-0.4L6,18.1V22c0,3.1,4.9,6,10,6s10-2.9,10-6v-3.9L17.4,22.6z"/>
-                </svg>
-                <h1 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Student Profiles</h1>
+                <div class="m3-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-semibold tracking-tight" style="color: var(--on-surface);">Student Profiles</h1>
             </div>
-            <div class="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-bold">
+            <div class="text-xs px-3 py-1 rounded-full font-semibold tabular-nums" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                 ${profiles.length} ${profiles.length === 1 ? 'Profile' : 'Profiles'}
             </div>
         </div>
@@ -42,20 +42,20 @@ function renderProfiles() {
 
     if (profiles.length === 0) {
         html += `
-            <div class="card text-center py-12 text-slate-500 dark:text-slate-400 border-dashed border-2">
-                <div class="w-14 h-14 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center mx-auto mb-3">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="card text-center py-12" style="border-style: dashed;">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </div>
-                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-base">No Profiles Yet</h3>
-                <p class="text-xs mt-1 mb-5 max-w-xs mx-auto">Create a student profile to begin tracking semester GPA, calculating CGPA, and visualizing academic trends.</p>
-                <button onclick="createProfile()" class="btn mx-auto flex items-center justify-center gap-2">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <h3 class="font-semibold text-base" style="color: var(--on-surface);">No Profiles Yet</h3>
+                <p class="text-xs mt-1 mb-5 max-w-xs mx-auto" style="color: var(--on-surface-variant);">Create a student profile to begin tracking semester GPA, calculating CGPA, and visualizing academic trends.</p>
+                <button onclick="createProfile()" class="btn mx-auto">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <path d="M12 5v14M5 12h14"/>
                     </svg>
-                    CREATE NEW PROFILE
+                    Create New Profile
                 </button>
             </div>
         `;
@@ -65,30 +65,31 @@ function renderProfiles() {
             let initial = p.name ? p.name.charAt(0).toUpperCase() : "S";
 
             html += `
-                <div class="card card-interactive p-4 flex justify-between items-center" onclick="openProfile(${idx})">
+                <div class="card card-interactive p-4 flex justify-between items-center gap-3 cursor-pointer" onclick="openProfile(${idx})">
                     <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#103654] via-[#1F618D] to-[#51A5D4] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-md border border-white/20">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center font-semibold text-base shrink-0" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                             ${initial}
                         </div>
                         <div class="min-w-0">
-                            <h3 class="font-extrabold text-slate-900 dark:text-white text-base truncate">${escapeHtml(p.name)}</h3>
-                            <div class="flex items-center gap-1.5 mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                <span>Overall CGPA: <strong class="${cgpaDisplay === 'RA' ? 'text-red-500' : 'text-blue-600 dark:text-blue-400'} font-mono">${cgpaDisplay}</strong></span>
-                                <span>&bull;</span>
-                                <span>${p.semesters.length} ${p.semesters.length === 1 ? 'Semester' : 'Semesters'}</span>
+                            <h3 class="font-semibold text-base truncate" style="color: var(--on-surface);">${escapeHtml(p.name)}</h3>
+                            <div class="flex items-center gap-2 mt-1 text-xs" style="color: var(--on-surface-variant);">
+                                <span class="px-2 py-0.5 rounded-full font-semibold tabular-nums" style="${cgpaDisplay === 'RA' ? 'background-color: rgba(220,38,38,0.12); color: #dc2626;' : 'background-color: var(--tertiary-container); color: var(--on-tertiary-container);'}">
+                                    CGPA ${cgpaDisplay}
+                                </span>
+                                <span class="tabular-nums">${p.semesters.length} ${p.semesters.length === 1 ? 'Sem' : 'Sems'}</span>
                             </div>
                         </div>
                     </div>
                     
                     <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="event.stopPropagation(); editProfile(${idx})" class="p-2 text-blue-600 hover:text-blue-700 dark:text-blue-400 rounded-xl transition active:scale-90" title="Edit Profile Name">
+                        <button onclick="event.stopPropagation(); editProfile(${idx})" class="m3-icon-btn" style="color: var(--primary);" title="Edit Profile Name">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                             </svg>
                         </button>
                         
-                        <button onclick="event.stopPropagation(); deleteProfile(${idx})" class="p-2 text-red-500 hover:text-red-600 rounded-xl transition active:scale-90" title="Delete Profile">
+                        <button onclick="event.stopPropagation(); deleteProfile(${idx})" class="m3-icon-btn text-red-500" title="Delete Profile">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="3 6 5 6 21 6"></polyline>
                                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -100,11 +101,11 @@ function renderProfiles() {
         });
 
         html += `
-            <button onclick="createProfile()" class="btn mt-4 w-full flex items-center justify-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <button onclick="createProfile()" class="btn mt-4 w-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M12 5v14M5 12h14"/>
                 </svg>
-                CREATE NEW PROFILE
+                Create New Profile
             </button>
         `;
     }
@@ -281,16 +282,16 @@ function renderCGPA() {
     let currentProfileName = profiles[currentProfileIndex] ? profiles[currentProfileIndex].name : "Student";
 
     return `
-        <!-- Profile Banner -->
-        <div class="banner-card mb-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-bold text-blue-100 uppercase tracking-wider block">Academic Report</span>
-                    <h2 class="text-xl font-extrabold text-white mt-0.5">${escapeHtml(currentProfileName)}</h2>
+        <!-- Profile Banner (M3 Primary Tonal) -->
+        <div class="card-primary-tonal p-5 mb-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider block opacity-80" style="color: var(--primary);">Academic Report</span>
+                    <h2 class="text-xl font-bold mt-0.5 truncate">${escapeHtml(currentProfileName)}</h2>
                 </div>
-                <div class="text-right">
-                    <span class="text-[10px] text-blue-100 block">Overall CGPA</span>
-                    <span class="text-2xl font-black font-mono text-white">${cgpa}</span>
+                <div class="text-right shrink-0 px-3.5 py-2 rounded-2xl" style="background-color: var(--stat-chip-bg);">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider block opacity-75">Overall CGPA</span>
+                    <span class="text-2xl font-bold tabular-nums">${cgpa}</span>
                 </div>
             </div>
         </div>
@@ -298,36 +299,36 @@ function renderCGPA() {
         <!-- Metric Grid -->
         <div class="grid grid-cols-2 gap-2.5 mb-4">
             <div class="stat-card">
-                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Semesters</div>
-                <div class="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">${semesters.length}</div>
+                <div class="text-xs font-medium" style="color: var(--on-surface-variant);">Semesters</div>
+                <div class="text-lg font-bold tabular-nums mt-0.5" style="color: var(--on-surface);">${semesters.length}</div>
             </div>
             <div class="stat-card">
-                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Credits</div>
-                <div class="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">${totalCredits}</div>
+                <div class="text-xs font-medium" style="color: var(--on-surface-variant);">Total Credits</div>
+                <div class="text-lg font-bold tabular-nums mt-0.5" style="color: var(--on-surface);">${totalCredits}</div>
             </div>
             <div class="stat-card">
-                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Latest GPA</div>
-                <div class="text-lg font-bold font-mono ${lastSemGPA === 'RA' ? 'text-red-500' : 'text-blue-600 dark:text-blue-400'} mt-0.5">${lastSemGPA}</div>
+                <div class="text-xs font-medium" style="color: var(--on-surface-variant);">Latest GPA</div>
+                <div class="text-lg font-bold tabular-nums mt-0.5" style="color: ${lastSemGPA === 'RA' ? '#dc2626' : 'var(--primary)'};">${lastSemGPA}</div>
             </div>
             <div class="stat-card">
-                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Percentage</div>
-                <div class="text-lg font-bold font-mono text-purple-600 dark:text-purple-400 mt-0.5">${percentage}</div>
+                <div class="text-xs font-medium" style="color: var(--on-surface-variant);">Percentage</div>
+                <div class="text-lg font-bold tabular-nums mt-0.5" style="color: var(--on-surface);">${percentage}</div>
             </div>
-            <div class="stat-card col-span-2 py-2.5 bg-green-50/60 dark:bg-green-950/20 border-green-200/70 dark:border-green-900/40">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Award Classification</div>
-                <div class="text-sm font-bold text-green-700 dark:text-green-400 mt-0.5">${classification}</div>
+            <div class="stat-card col-span-2 py-2.5" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
+                <div class="text-[11px] font-medium opacity-80">Award Classification</div>
+                <div class="text-sm font-semibold mt-0.5">${classification}</div>
             </div>
         </div>
 
         <!-- Semesters List -->
         <div class="my-4">
-            <div class="flex items-center justify-between mb-2.5 px-1">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div class="flex items-center justify-between mb-2.5 px-0.5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--on-surface-variant);">
                     Semesters (${semesters.length})
                 </h3>
                 ${semesters.length > 0 ? `
-                    <button onclick="createSemester()" class="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 active:scale-95 transition">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                    <button onclick="createSemester()" class="text-xs font-semibold flex items-center gap-1 active:opacity-75 cursor-pointer" style="color: var(--primary);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
                         Add Semester
                     </button>
                 ` : ''}
@@ -347,21 +348,21 @@ function renderCGPA() {
         let semGpa = (semRA || semCreds === 0) ? (s.subjects.length === 0 ? '-' : 'RA') : (semPts / semCreds).toFixed(2);
 
         return `
-                            <div onclick="openSemester(${i})" class="card card-interactive p-3.5 flex justify-between items-center">
+                            <div onclick="openSemester(${i})" class="card card-interactive p-3.5 flex justify-between items-center cursor-pointer">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs font-mono">
+                                    <div class="w-9 h-9 rounded-xl flex items-center justify-center font-semibold text-xs tabular-nums" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                                         S${i + 1}
                                     </div>
                                     <div>
-                                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Semester ${i + 1}</h4>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">${s.subjects.length} ${s.subjects.length === 1 ? 'subject' : 'subjects'} &bull; ${semCreds} credits</p>
+                                        <h4 class="text-sm font-semibold" style="color: var(--on-surface);">Semester ${i + 1}</h4>
+                                        <p class="text-xs tabular-nums" style="color: var(--on-surface-variant);">${s.subjects.length} ${s.subjects.length === 1 ? 'subject' : 'subjects'} &bull; ${semCreds} credits</p>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="text-sm font-extrabold font-mono ${semGpa === 'RA' ? 'text-red-500' : 'text-slate-800 dark:text-slate-200'}">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-semibold tabular-nums" style="color: ${semGpa === 'RA' ? '#dc2626' : 'var(--on-surface)'};">
                                         ${semGpa === '-' ? 'No Data' : semGpa + ' GPA'}
                                     </span>
-                                    <button onclick="event.stopPropagation(); deleteSemester(${i})" class="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition active:scale-90" title="Delete Semester">
+                                    <button onclick="event.stopPropagation(); deleteSemester(${i})" class="m3-icon-btn text-red-500" title="Delete Semester">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <polyline points="3 6 5 6 21 6"></polyline>
                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -372,18 +373,18 @@ function renderCGPA() {
                         `;
     }).join("")}
 
-                    <button onclick="createSemester()" class="btn flex items-center justify-center gap-2 w-full mt-3">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <button onclick="createSemester()" class="btn w-full mt-3">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <path d="M12 5v14M5 12h14"/>
                         </svg>
                         Add Another Semester
                     </button>
                 ` : `
-                    <div class="card text-center py-8 text-slate-500 dark:text-slate-400 border-dashed">
-                        <p class="text-xs font-semibold">No semesters added yet.</p>
-                        <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 mb-3">Add your first semester to begin calculating GPA & CGPA.</p>
-                        <button onclick="createSemester()" class="btn mx-auto flex items-center justify-center gap-2">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                    <div class="card text-center py-8" style="border-style: dashed;">
+                        <p class="text-xs font-semibold" style="color: var(--on-surface);">No semesters added yet.</p>
+                        <p class="text-xs mt-0.5 mb-3" style="color: var(--on-surface-variant);">Add your first semester to begin calculating GPA &amp; CGPA.</p>
+                        <button onclick="createSemester()" class="btn mx-auto">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
                             Add Semester 1
                         </button>
                     </div>
@@ -395,7 +396,7 @@ function renderCGPA() {
         ${semesters.length > 0 ? `
         <div class="card p-4 my-4">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--on-surface-variant);">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M18 17V9M12 17V5M6 17v-3"/></svg>
                     GPA Trend
                 </h3>
@@ -715,8 +716,13 @@ function renderCGPAChart() {
         chartInstance = null;
     }
 
-    const chartTextColor = isDarkMode ? '#94a3b8' : '#64748b';
-    const chartGridColor = isDarkMode ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)';
+    const cs = getComputedStyle(document.documentElement);
+    const primaryColor = cs.getPropertyValue('--primary').trim() || '#005C8F';
+    const primaryContainer = cs.getPropertyValue('--primary-container').trim() || '#D1E9FA';
+    const chartTextColor = cs.getPropertyValue('--on-surface-variant').trim() || '#41484D';
+    const chartGridColor = cs.getPropertyValue('--outline-variant').trim() || '#C1C7CE';
+    const surfaceLow = cs.getPropertyValue('--surface-low').trim() || '#FFFFFF';
+    const onSurface = cs.getPropertyValue('--on-surface').trim() || '#171C20';
 
     chartInstance = new Chart(ctx, {
         type: 'line',
@@ -726,14 +732,14 @@ function renderCGPAChart() {
                 label: 'Semester GPA',
                 data: data,
                 tension: 0.35,
-                borderColor: '#2563eb',
+                borderColor: primaryColor,
                 borderWidth: 2.5,
-                pointBackgroundColor: '#2563eb',
-                pointBorderColor: isDarkMode ? '#111827' : '#ffffff',
+                pointBackgroundColor: primaryColor,
+                pointBorderColor: surfaceLow,
                 pointBorderWidth: 2,
                 pointRadius: 4,
                 pointHoverRadius: 6,
-                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                backgroundColor: isDarkMode ? 'rgba(126, 200, 242, 0.14)' : 'rgba(0, 92, 143, 0.10)',
                 fill: true
             }]
         },
@@ -743,23 +749,25 @@ function renderCGPAChart() {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: isDarkMode ? '#1e293b' : '#0f172a',
-                    titleFont: { family: 'JetBrains Mono', size: 12 },
-                    bodyFont: { family: 'JetBrains Mono', size: 12 },
+                    backgroundColor: onSurface,
+                    titleColor: surfaceLow,
+                    bodyColor: surfaceLow,
+                    titleFont: { family: 'Roboto', size: 12 },
+                    bodyFont: { family: 'Roboto', size: 12 },
                     padding: 10,
-                    cornerRadius: 10
+                    cornerRadius: 12
                 }
             },
             scales: {
                 x: {
-                    grid: { color: chartGridColor },
-                    ticks: { color: chartTextColor, font: { family: 'JetBrains Mono', size: 11 } }
+                    grid: { color: chartGridColor + '44' },
+                    ticks: { color: chartTextColor, font: { family: 'Roboto', size: 11 } }
                 },
                 y: {
                     min: 0,
                     max: 10,
-                    grid: { color: chartGridColor },
-                    ticks: { color: chartTextColor, font: { family: 'JetBrains Mono', size: 11 }, stepSize: 2 }
+                    grid: { color: chartGridColor + '44' },
+                    ticks: { color: chartTextColor, font: { family: 'Roboto', size: 11 }, stepSize: 2 }
                 }
             }
         }
@@ -786,28 +794,28 @@ function renderSemester() {
     let gpa = hasRA ? 'RA' : (totalCredits === 0 ? '-' : (totalPoints / totalCredits).toFixed(2));
 
     return `
-        <!-- Semester Overview Card -->
-        <div class="banner-card mb-4">
-            <div class="flex items-center justify-between">
+        <!-- Semester Overview Card (M3 Primary Tonal) -->
+        <div class="card-primary-tonal p-5 mb-4">
+            <div class="flex items-center justify-between gap-3">
                 <div>
-                    <span class="text-[11px] font-bold text-blue-100 uppercase tracking-wider block">Semester Configuration</span>
-                    <h2 class="text-xl font-extrabold text-white mt-0.5">Semester ${currentSemester + 1}</h2>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider block opacity-80" style="color: var(--primary);">Semester Configuration</span>
+                    <h2 class="text-xl font-bold mt-0.5">Semester ${currentSemester + 1}</h2>
                 </div>
-                <div class="text-right">
-                    <span class="text-[10px] text-blue-100 block">Semester GPA</span>
-                    <span class="text-2xl font-black font-mono text-white">${gpa}</span>
+                <div class="text-right shrink-0 px-3.5 py-2 rounded-2xl" style="background-color: var(--stat-chip-bg);">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider block opacity-75">Semester GPA</span>
+                    <span class="text-2xl font-bold tabular-nums">${gpa}</span>
                 </div>
             </div>
             
-            <div class="flex gap-4 mt-3 pt-3 border-t border-white/15 text-xs text-blue-100">
-                <span>Total Subjects: <strong>${sem.subjects.length}</strong></span>
+            <div class="flex gap-4 mt-3 pt-3 text-xs font-medium opacity-85" style="border-top: 1px solid var(--ring-track);">
+                <span class="tabular-nums">Total Subjects: <strong>${sem.subjects.length}</strong></span>
                 <span>&bull;</span>
-                <span>Total Credits: <strong>${totalCredits}</strong></span>
+                <span class="tabular-nums">Total Credits: <strong>${totalCredits}</strong></span>
             </div>
         </div>
 
         ${hasRA ? `
-            <div class="mb-4 p-3 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center gap-2.5 text-xs font-semibold text-red-600 dark:text-red-400">
+            <div class="mb-4 p-3.5 rounded-2xl flex items-center gap-2.5 text-xs font-semibold text-red-600 dark:text-red-400" style="background-color: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.25);">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                 <span>Reappear (RA) detected. Clear all arrears to compute semester GPA.</span>
             </div>
@@ -816,10 +824,10 @@ function renderSemester() {
         <!-- Subjects List -->
         <div class="space-y-3 mb-4">
             ${sem.subjects.map((sub, i) => `
-                <div class="card p-4 bg-white dark:bg-slate-900">
+                <div class="card p-4">
                     <div class="flex justify-between items-center mb-3">
-                        <span class="text-xs font-bold text-slate-400 font-mono">#${i + 1} SUBJECT</span>
-                        <button onclick="deleteSubject(${i})" class="p-1 text-slate-400 hover:text-red-500 rounded-lg transition active:scale-90" title="Delete Subject">
+                        <span class="text-xs font-semibold tabular-nums px-2.5 py-0.5 rounded-full" style="background-color: var(--surface-container); color: var(--on-surface-variant);">#${i + 1} Subject</span>
+                        <button onclick="deleteSubject(${i})" class="m3-icon-btn text-red-500" title="Delete Subject">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="3 6 5 6 21 6"></polyline>
                                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -829,25 +837,25 @@ function renderSemester() {
 
                     <div class="space-y-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 ml-0.5">Subject Name</label>
+                            <label class="block text-xs font-medium mb-1 ml-0.5" style="color: var(--on-surface-variant);">Subject Name</label>
                             <input class="input w-full" placeholder="e.g. Operating Systems" value="${escapeHtml(sub.name)}" onchange="updateSubject(${i}, 'name', this.value)">
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 ml-0.5">Credits</label>
-                                <input type="number" step="any" class="input w-full font-mono font-bold" min="0" max="20" placeholder="e.g. 4" value="${sub.credit}" onchange="updateSubject(${i}, 'credit', this.value)">
+                                <label class="block text-xs font-medium mb-1 ml-0.5" style="color: var(--on-surface-variant);">Credits</label>
+                                <input type="number" step="any" class="input w-full tabular-nums font-semibold" min="0" max="20" placeholder="e.g. 4" value="${sub.credit}" onchange="updateSubject(${i}, 'credit', this.value)">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 ml-0.5">Grade</label>
-                                <select class="input w-full font-mono font-bold" onchange="updateSubject(${i}, 'grade', this.value)">
+                                <label class="block text-xs font-medium mb-1 ml-0.5" style="color: var(--on-surface-variant);">Grade</label>
+                                <select class="input w-full font-semibold" onchange="updateSubject(${i}, 'grade', this.value)">
                                     ${["S", "A", "B", "C", "D", "E", "RA"].map(g => `<option ${g === sub.grade ? 'selected' : ''} class="${g === 'RA' ? 'text-red-500 font-bold' : ''}">${g}</option>`).join("")}
                                 </select>
                             </div>
                         </div>
 
                         ${sub.name ? `
-                            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <div class="pt-2.5" style="border-top: 1px solid var(--outline-variant);">
                                 ${getGradeImpact(sub.credit, sub.grade)}
                             </div>
                         ` : ''}
@@ -856,15 +864,15 @@ function renderSemester() {
             `).join("")}
 
             ${sem.subjects.length === 0 ? `
-                <div class="card text-center py-10 text-slate-500 dark:text-slate-400 border-dashed">
-                    <p class="text-xs">No subjects added yet.</p>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Tap below to add your first subject.</p>
+                <div class="card text-center py-10" style="border-style: dashed;">
+                    <p class="text-xs font-semibold" style="color: var(--on-surface);">No subjects added yet.</p>
+                    <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">Tap below to add your first subject.</p>
                 </div>
             ` : ''}
         </div>
 
-        <button onclick="addSubject()" class="btn w-full flex items-center justify-center gap-2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <button onclick="addSubject()" class="btn w-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
             Add Subject
         </button>
     `;
@@ -945,43 +953,43 @@ function renderTargetCGPA() {
     if (currentCgpaVal === "-" || currentCgpaVal === "RA") currentCgpaVal = "";
 
     return `
-        <div class="card p-5 mb-4 bg-gradient-to-br from-purple-50/60 to-white dark:from-purple-950/20 dark:to-slate-900 border-purple-200/80 dark:border-purple-900/40">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        <div class="card p-5 mb-4">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="m3-icon-box-tertiary">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>
                     </svg>
                 </div>
                 <div>
-                    <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Goal Setter</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Calculate required GPA for future semesters</p>
+                    <h2 class="text-base font-semibold" style="color: var(--on-surface);">Goal Setter</h2>
+                    <p class="text-xs" style="color: var(--on-surface-variant);">Calculate required GPA for future semesters</p>
                 </div>
             </div>
 
             <div class="space-y-3.5 mt-4">
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 ml-0.5">Total Course Semesters</label>
-                    <input type="number" id="tc-total-sems" class="input w-full font-mono font-bold" value="8">
+                    <label class="block text-xs font-medium mb-1 ml-0.5" style="color: var(--on-surface-variant);">Total Course Semesters</label>
+                    <input type="number" id="tc-total-sems" class="input w-full tabular-nums font-semibold" value="8">
                 </div>
                 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 ml-0.5">Completed Sems</label>
-                        <input type="number" id="tc-completed-sems" class="input w-full font-mono font-bold" value="${currentSems}">
+                        <label class="block text-xs font-medium mb-1 ml-0.5" style="color: var(--on-surface-variant);">Completed Sems</label>
+                        <input type="number" id="tc-completed-sems" class="input w-full tabular-nums font-semibold" value="${currentSems}">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 ml-0.5">Current CGPA</label>
-                        <input type="number" step="0.01" id="tc-current-cgpa" class="input w-full font-mono font-bold" value="${currentCgpaVal}" placeholder="e.g. 7.5">
+                        <label class="block text-xs font-medium mb-1 ml-0.5" style="color: var(--on-surface-variant);">Current CGPA</label>
+                        <input type="number" step="0.01" id="tc-current-cgpa" class="input w-full tabular-nums font-semibold" value="${currentCgpaVal}" placeholder="e.g. 7.5">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-purple-600 dark:text-purple-400 mb-1 ml-0.5">Your Target CGPA</label>
-                    <input type="number" step="0.01" id="tc-target-cgpa" class="input w-full font-mono font-extrabold text-lg border-purple-300 dark:border-purple-700 bg-purple-50/50 dark:bg-purple-950/30 text-purple-900 dark:text-purple-100" placeholder="e.g. 8.5">
+                    <label class="block text-xs font-semibold mb-1 ml-0.5" style="color: var(--primary);">Your Target CGPA</label>
+                    <input type="number" step="0.01" id="tc-target-cgpa" class="input w-full tabular-nums font-bold text-lg" style="border-color: var(--primary); background-color: var(--surface-container);" placeholder="e.g. 8.5">
                 </div>
             </div>
 
-            <button onclick="calculateTarget()" class="btn mt-5 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600">
+            <button onclick="calculateTarget()" class="btn mt-5 w-full">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
                 </svg>

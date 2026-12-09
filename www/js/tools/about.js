@@ -11,32 +11,32 @@ function renderAboutApp() {
     return `
         <div class="space-y-4 pb-6">
             <!-- Hero Card -->
-            <div class="banner-card">
+            <div class="card-primary-tonal p-5">
                 <div class="flex items-center gap-3.5 mb-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-lg border border-white/20">
+                    <div class="w-14 h-14 rounded-2xl p-1.5 flex items-center justify-center shrink-0" style="background-color: var(--surface-low);">
                         <img src="img/au_smart_hub.png" alt="AU Smart Hub" class="w-full h-full object-contain rounded-xl">
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h2 class="text-xl font-black text-white tracking-tight">AU Smart Hub</h2>
-                            <span class="banner-badge px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                            <h2 class="text-xl font-bold tracking-tight">AU Smart Hub</h2>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
                                 v${version}
                             </span>
                         </div>
-                        <p class="text-xs text-sky-100/90 mt-0.5 font-medium leading-relaxed">
+                        <p class="text-xs mt-0.5 font-medium leading-relaxed opacity-85">
                             Unofficial Academic Companion for Annamalai University
                         </p>
                     </div>
                 </div>
-                <p class="text-xs text-slate-100/90 leading-relaxed font-normal">
+                <p class="text-xs leading-relaxed opacity-90">
                     AU Smart Hub is an independent, offline-first mobile toolkit crafted specifically for students of Annamalai University (AU). Born out of real challenges faced in university classrooms and laboratories, it streamlines GPA calculations, arrear tracking, timetable planning, and academic productivity in one fast, private app.
                 </p>
-                <div class="flex items-center gap-2 mt-4 pt-3 border-t border-white/15 flex-wrap">
-                    <button onclick="checkForUpdates()" class="btn-tactile px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white text-[#103654] hover:bg-slate-100 flex items-center gap-1.5 transition active:scale-95 shadow">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                <div class="flex items-center gap-2 mt-4 pt-3 flex-wrap" style="border-top: 1px solid var(--ring-track);">
+                    <button onclick="checkForUpdates()" class="btn py-2 px-4 text-xs" style="min-height: 36px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
                         <span>Check Updates</span>
                     </button>
-                    <button onclick="navigate('more-tools')" class="btn-tactile px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white/15 text-white hover:bg-white/25 border border-white/20 flex items-center gap-1.5 transition active:scale-95">
+                    <button onclick="navigate('more-tools')" class="btn-secondary py-2 px-4 text-xs" style="min-height: 36px; background-color: var(--stat-chip-bg) !important;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         <span>Explore All Tools</span>
                     </button>
@@ -565,15 +565,15 @@ function renderDevInfo() {
     return `
         <div class="space-y-4 pb-6">
             <!-- Hero Card -->
-            <div class="banner-card">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-mono uppercase tracking-widest text-sky-200 font-extrabold">Build & System Architecture</span>
-                    <span class="banner-badge px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+            <div class="card-primary-tonal p-5">
+                <div class="flex items-center justify-between mb-2 gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--primary);">Build &amp; Architecture</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
                         v${localVersion} (Installed)
                     </span>
                 </div>
-                <h2 class="text-lg font-black text-white tracking-tight">Development & Versions</h2>
-                <p class="text-xs text-slate-100/90 mt-1 leading-relaxed">
+                <h2 class="text-lg font-bold tracking-tight">Development &amp; Versions</h2>
+                <p class="text-xs mt-1 leading-relaxed opacity-85">
                     Live release metrics from GitHub, architecture descriptions, and compilation specifications.
                 </p>
             </div>
@@ -912,31 +912,31 @@ function renderAboutDev() {
     return `
         <div class="space-y-4 pb-6">
             <!-- Hero Developer Card -->
-            <div class="banner-card">
+            <div class="card-primary-tonal p-5">
                 <div class="flex items-center gap-3.5 mb-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-white shrink-0 shadow backdrop-blur-md">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style="background-color: var(--stat-chip-bg); color: var(--primary);">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h2 class="text-xl font-black text-white tracking-tight">Amudhan Mohan</h2>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 font-bold">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-xl font-bold tracking-tight">Amudhan Mohan</h2>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
                                 Amudhan M
                             </span>
                         </div>
-                        <p class="text-xs text-sky-200 font-semibold mt-0.5">Attendent at Annamalai University</p>
-                        <p class="text-[11px] text-slate-200/80 font-mono mt-0.5">hello@amudhanmohan.in</p>
+                        <p class="text-xs font-semibold mt-0.5" style="color: var(--primary);">Attendent at Annamalai University</p>
+                        <p class="text-xs opacity-80 mt-0.5">hello@amudhanmohan.in</p>
                     </div>
                 </div>
-                <p class="text-xs text-slate-100/90 leading-relaxed font-normal">
+                <p class="text-xs leading-relaxed opacity-90">
                     Built by Amudhan Mohan with deep dedication for Annamalai University students. Driven by the mission of removing academic friction, automating grade calculations, and providing students with modern, ad-free tools built around their actual university syllabus.
                 </p>
-                <div class="flex items-center gap-2 mt-4 pt-3 border-t border-white/15 flex-wrap">
-                    <button onclick="window.open('https://github.com/amudhan-mohan/ausmarthub', '_system')" class="btn-tactile px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white text-[#103654] hover:bg-slate-100 flex items-center gap-1.5 transition active:scale-95 shadow">
+                <div class="flex items-center gap-2 mt-4 pt-3 flex-wrap" style="border-top: 1px solid var(--ring-track);">
+                    <button onclick="window.open('https://github.com/amudhan-mohan/ausmarthub', '_system')" class="btn py-2 px-4 text-xs" style="min-height: 36px;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                         <span>GitHub Repo</span>
                     </button>
-                    <button onclick="window.open('https://amudhanmohan.in', '_system')" class="btn-tactile px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white/15 text-white hover:bg-white/25 border border-white/20 flex items-center gap-1.5 transition active:scale-95">
+                    <button onclick="window.open('https://amudhanmohan.in', '_system')" class="btn-secondary py-2 px-4 text-xs" style="min-height: 36px; background-color: var(--stat-chip-bg) !important;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                         <span>Website</span>
                     </button>

@@ -56,6 +56,7 @@ function applyTheme() {
     const htmlRoot = document.documentElement;
 
     htmlRoot.style.colorScheme = isDarkMode ? "dark" : "light";
+    htmlRoot.setAttribute("data-theme", isDarkMode ? "dark" : "light");
 
     if (isDarkMode) {
         root.classList.remove("light");

@@ -6,8 +6,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Saira', 'TamilFont', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'TamilFont', ui-monospace, monospace;
-  --font-tamil: 'TamilFont', 'Saira', system-ui, sans-serif;
+  --font-tamil: 'TamilFont', 'Roboto', system-ui, sans-serif;
   --font-old-english: 'OldEnglish', 'Old English Five', serif;
 }

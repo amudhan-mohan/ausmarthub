@@ -174,10 +174,10 @@ function renderVisionMission() {
         </div>
 
         <!-- Faculty Selector Card -->
-        <div class="card p-3.5 mb-3 border border-slate-100 dark:border-white/5">
-            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 block">Faculty</label>
+        <div class="card p-3.5 mb-3">
+            <label class="text-xs font-semibold uppercase tracking-wider mb-1.5 block" style="color: var(--on-surface-variant);">Faculty</label>
             <select id="facultySelect" onchange="onFacultyChange(this.value)" 
-                class="input w-full font-bold text-xs py-2.5">
+                class="input w-full font-semibold text-xs py-2.5">
                 ${vmData.faculties.map(faculty => `
                     <option value="${faculty.id}" ${vmData.selectedFaculty === faculty.id ? 'selected' : ''}>
                         ${faculty.name}
@@ -188,10 +188,10 @@ function renderVisionMission() {
 
         ${selectedFaculty ? `
         <!-- Department Selector Card -->
-        <div class="card p-3.5 mb-4 border border-slate-100 dark:border-white/5">
-            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 block">Select Department</label>
+        <div class="card p-3.5 mb-4">
+            <label class="text-xs font-semibold uppercase tracking-wider mb-1.5 block" style="color: var(--on-surface-variant);">Select Department</label>
             <select id="departmentSelect" onchange="onDepartmentChange(this.value)" 
-                class="input w-full font-bold text-xs py-2.5">
+                class="input w-full font-semibold text-xs py-2.5">
                 <option value="">-- Choose Department (Optional) --</option>
                 ${selectedFaculty.departments.map(dept => `
                     <option value="${dept.id}" ${vmData.selectedDepartment === dept.id ? 'selected' : ''}>
@@ -203,32 +203,32 @@ function renderVisionMission() {
         ` : ''}
         ${selectedFaculty ? `
         <!-- Faculty Vision & Mission Card -->
-        <div class="card vision-card p-4 mb-4 border-l-4 border-blue-500">
-            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-white/5">
-                <div class="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs">
+        <div class="card p-4 mb-4" style="border-left: 4px solid var(--primary);">
+            <div class="flex items-center gap-2.5 mb-3 pb-2.5" style="border-bottom: 1px solid var(--outline-variant);">
+                <div class="px-2.5 py-1 rounded-full font-semibold text-[11px]" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                     FAC
                 </div>
-                <h3 class="font-bold text-sm text-slate-900 dark:text-white leading-tight">${escapeHtml(selectedFaculty.name)}</h3>
+                <h3 class="font-semibold text-sm leading-tight" style="color: var(--on-surface);">${escapeHtml(selectedFaculty.name)}</h3>
             </div>
 
             <div class="space-y-3">
-                <div class="p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
-                    <span class="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5 mb-1.5">
+                <div class="card-tonal p-3.5">
+                    <span class="text-xs font-semibold flex items-center gap-1.5 mb-1.5" style="color: var(--primary);">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
                         Faculty Vision
                     </span>
-                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${selectedFaculty.vision}</p>
+                    <p class="text-xs leading-relaxed" style="color: var(--on-surface);">${selectedFaculty.vision}</p>
                 </div>
 
-                <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
-                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-2">
+                <div class="card-tonal p-3.5">
+                    <span class="text-xs font-semibold flex items-center gap-1.5 mb-2" style="color: var(--primary);">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                         Faculty Mission
                     </span>
-                    <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <ul class="space-y-1.5 text-xs leading-relaxed" style="color: var(--on-surface);">
                         ${selectedFaculty.mission.map(m => `
                             <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold shrink-0">•</span>
+                                <span class="font-bold shrink-0" style="color: var(--primary);">•</span>
                                 <span>${m}</span>
                             </li>
                         `).join("")}
@@ -240,32 +240,32 @@ function renderVisionMission() {
         
         ${selectedDepartment ? `
         <!-- Department Vision & Mission Card -->
-        <div class="card vision-card p-4 mb-4 border-l-4 border-indigo-500 shadow-md">
-            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-white/5">
-                <div class="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
+        <div class="card p-4 mb-4" style="border-left: 4px solid var(--tertiary);">
+            <div class="flex items-center gap-2.5 mb-3 pb-2.5" style="border-bottom: 1px solid var(--outline-variant);">
+                <div class="px-2.5 py-1 rounded-full font-semibold text-[11px]" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
                     DEP
                 </div>
-                <h3 class="font-bold text-sm text-slate-900 dark:text-white leading-tight">${escapeHtml(selectedDepartment.name)}</h3>
+                <h3 class="font-semibold text-sm leading-tight" style="color: var(--on-surface);">${escapeHtml(selectedDepartment.name)}</h3>
             </div>
 
             <div class="space-y-3">
-                <div class="p-3 rounded-xl bg-indigo-500/5 border border-indigo-500/10">
-                    <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1.5">
+                <div class="card-tonal p-3.5">
+                    <span class="text-xs font-semibold flex items-center gap-1.5 mb-1.5" style="color: var(--tertiary);">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
                         Department Vision
                     </span>
-                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${selectedDepartment.vision}</p>
+                    <p class="text-xs leading-relaxed" style="color: var(--on-surface);">${selectedDepartment.vision}</p>
                 </div>
 
-                <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
-                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-2">
+                <div class="card-tonal p-3.5">
+                    <span class="text-xs font-semibold flex items-center gap-1.5 mb-2" style="color: var(--primary);">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                         Department Mission
                     </span>
-                    <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <ul class="space-y-1.5 text-xs leading-relaxed" style="color: var(--on-surface);">
                         ${selectedDepartment.mission.map(m => `
                             <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold shrink-0">•</span>
+                                <span class="font-bold shrink-0" style="color: var(--primary);">•</span>
                                 <span>${m}</span>
                             </li>
                         `).join("")}

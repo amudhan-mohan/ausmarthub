@@ -21,6 +21,9 @@
     <content src="index.html" />
 
     <!-- Allow Internet -->
+    <access origin="*" />
+    <allow-navigation href="http://*/*" />
+    <allow-navigation href="https://*/*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
 
@@ -29,6 +32,7 @@
     <plugin name="cordova-plugin-vibration" />
     
     <platform name="android">
+        <hook type="after_prepare" src="hooks/after_prepare/patch_inappbrowser_adblock.js" />
     
         <!-- APP ICON -->
 	    <icon src="www/img/au_smart_hub.png" />

@@ -52,80 +52,77 @@ function renderAssignments() {
         <!-- Assignments Header -->
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-blue-500/10 dark:bg-blue-400/15 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="m3-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M9 11l3 3L22 4"></path>
                         <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Assignments</h1>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">${pending.length} pending • ${completed.length} done</p>
+                    <h1 class="text-lg font-semibold tracking-tight" style="color: var(--on-surface);">Assignments</h1>
+                    <p class="text-xs tabular-nums" style="color: var(--on-surface-variant);">${pending.length} pending &bull; ${completed.length} done</p>
                 </div>
             </div>
-            <div class="text-xs px-2.5 py-1 rounded-full ${pending.length > 0 ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'} font-bold">
+            <div class="text-xs px-3 py-1 rounded-full font-semibold tabular-nums" style="${pending.length > 0 ? 'background-color: var(--tertiary-container); color: var(--on-tertiary-container);' : 'background-color: var(--primary-container); color: var(--on-primary-container);'}">
                 ${pending.length > 0 ? `${pending.length} Due` : 'Caught Up'}
             </div>
         </div>
 
-        <!-- Filter Segmented Tabs -->
-        <div class="flex gap-1 p-1 bg-slate-100 dark:bg-slate-800/60 rounded-2xl mb-4 border border-slate-200/50 dark:border-white/5">
-            <button onclick="switchAssignmentFilter('all')" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all ${assignmentFilterTab === 'all' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 dark:text-slate-400'}">
+        <!-- M3 Filter Chips -->
+        <div class="flex gap-2 mb-4">
+            <button onclick="switchAssignmentFilter('all')" class="flex-1 py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer tabular-nums"
+                style="${assignmentFilterTab === 'all' ? 'background-color: var(--primary); color: var(--on-primary);' : 'background-color: var(--surface-container); color: var(--on-surface-variant); border: 1px solid var(--outline-variant);'}">
                 All (${assignments.length})
             </button>
-            <button onclick="switchAssignmentFilter('pending')" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all ${assignmentFilterTab === 'pending' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 dark:text-slate-400'}">
+            <button onclick="switchAssignmentFilter('pending')" class="flex-1 py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer tabular-nums"
+                style="${assignmentFilterTab === 'pending' ? 'background-color: var(--primary); color: var(--on-primary);' : 'background-color: var(--surface-container); color: var(--on-surface-variant); border: 1px solid var(--outline-variant);'}">
                 Pending (${pending.length})
             </button>
-            <button onclick="switchAssignmentFilter('completed')" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all ${assignmentFilterTab === 'completed' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 dark:text-slate-400'}">
-                Done (${completed.length})
+            <button onclick="switchAssignmentFilter('completed')" class="flex-1 py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer tabular-nums"
+                style="${assignmentFilterTab === 'completed' ? 'background-color: var(--primary); color: var(--on-primary);' : 'background-color: var(--surface-container); color: var(--on-surface-variant); border: 1px solid var(--outline-variant);'}">
+                Completed (${completed.length})
             </button>
         </div>
 
-        <button onclick="showAddAssignmentModal()" class="btn mb-4 w-full flex items-center justify-center gap-2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            ADD NEW ASSIGNMENT
-        </button>
-
-        <div class="space-y-2.5 mb-4">
+        <div class="space-y-2.5 pb-20">
     `;
 
     if (displayList.length === 0) {
         html += `
-            <div class="card text-center py-10 text-slate-400 dark:text-slate-500 border-dashed border-2">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-2 opacity-40">
+            <div class="card text-center py-10" style="border-style: dashed;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-2 opacity-40" style="color: var(--on-surface-variant);">
                     <path d="M9 11l3 3L22 4"></path>
                     <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
                 </svg>
-                <p class="font-bold text-sm text-slate-700 dark:text-slate-300">${assignmentFilterTab === 'completed' ? 'No completed assignments yet' : 'All caught up!'}</p>
-                <p class="text-xs mt-1">${assignmentFilterTab === 'completed' ? 'Tasks you mark complete will appear here' : 'Tap above to schedule a new task'}</p>
+                <p class="font-semibold text-sm" style="color: var(--on-surface);">${assignmentFilterTab === 'completed' ? 'No completed assignments yet' : 'All caught up!'}</p>
+                <p class="text-xs mt-1" style="color: var(--on-surface-variant);">${assignmentFilterTab === 'completed' ? 'Tasks you mark complete will appear here' : 'Tap + below to schedule a new task'}</p>
             </div>
         `;
     } else {
         displayList.forEach((task) => {
             let isDone = task.completed;
             let badge = getDaysLeftText(task.dueDate);
-            let prioStyle = getPriorityStyle(task.priority);
             let dateStr = new Date(task.dueDate).toLocaleDateString(undefined, formatOpts);
 
             html += `
-                <div class="card p-3.5 flex gap-3 items-start border border-slate-100 dark:border-white/5 ${isDone ? 'opacity-60 bg-slate-50 dark:bg-white/[0.02]' : ''}">
-                    <!-- Custom Checkbox -->
-                    <button onclick="toggleAssignment('${task.id}')" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center transition shrink-0 active:scale-90 ${isDone ? 'bg-emerald-500 text-white' : 'border-2 border-slate-300 dark:border-slate-600 hover:border-blue-500'}">
+                <div class="card p-3.5 flex gap-3 items-start ${isDone ? 'opacity-60' : ''}">
+                    <button onclick="toggleAssignment('${task.id}')" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center transition shrink-0 active:scale-90 cursor-pointer"
+                        style="${isDone ? 'background-color: var(--primary); color: var(--on-primary);' : 'border: 2px solid var(--outline);'}">
                         ${isDone ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ''}
                     </button>
 
                     <div class="flex-1 min-w-0">
                         <div class="flex justify-between items-start mb-1">
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-snug truncate pr-2 ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${escapeHtml(task.title)}</h3>
-                            <button onclick="deleteAssignment('${task.id}')" class="text-slate-400 hover:text-red-500 p-1 -mr-1 -mt-1 transition shrink-0">
+                            <h3 class="font-semibold text-sm leading-snug pr-2 ${isDone ? 'line-through' : ''}" style="color: ${isDone ? 'var(--on-surface-variant)' : 'var(--on-surface)'};">${escapeHtml(task.title)}</h3>
+                            <button onclick="deleteAssignment('${task.id}')" class="text-red-500 p-1 -mr-1 -mt-1 transition shrink-0 cursor-pointer">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                             </button>
                         </div>
 
                         <div class="flex flex-wrap gap-1.5 mt-1.5 items-center">
-                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md ${badge.color}">${badge.text}</span>
-                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md border ${prioStyle}">${task.priority}</span>
-                            <span class="text-[10px] text-slate-400 ml-auto font-mono">Due: ${dateStr}</span>
+                            <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full tabular-nums ${badge.color}">${badge.text}</span>
+                            <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--surface-container); color: var(--on-surface-variant);">${task.priority}</span>
+                            <span class="text-[11px] ml-auto tabular-nums" style="color: var(--on-surface-variant);">Due: ${dateStr}</span>
                         </div>
                     </div>
                 </div>
@@ -133,7 +130,17 @@ function renderAssignments() {
         });
     }
 
-    html += `</div>`;
+    html += `
+        </div>
+        <!-- M3 Floating Action Button (FAB) -->
+        <button onclick="showAddAssignmentModal()" aria-label="Add New Assignment"
+            class="fixed right-5 bottom-24 z-30 w-14 h-14 rounded-2xl flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+            style="background-color: var(--primary-container); color: var(--on-primary-container); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </button>
+    `;
     return html;
 }
 
@@ -154,20 +161,20 @@ function showAddAssignmentModal() {
 
     modal.innerHTML = `
         <div class="sheet-panel">
-            <div class="sheet-handle sm:hidden"></div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 text-center">New Assignment</h3>
+            <div class="sheet-handle"></div>
+            <h3 class="text-base font-semibold mb-4 text-center" style="color: var(--on-surface);">New Assignment</h3>
             
             <div class="space-y-3 mb-5 text-left">
                 <div>
-                    <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1 mb-1 block">Title / Task Name</label>
+                    <label class="text-xs font-medium ml-1 mb-1 block" style="color: var(--on-surface-variant);">Title / Task Name</label>
                     <input type="text" id="task-title" class="input w-full" placeholder="e.g. Unit 3 Quiz & Report">
                 </div>
                 <div>
-                    <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1 mb-1 block">Due Date</label>
-                    <input type="date" id="task-date" class="input w-full" value="${defaultDate}">
+                    <label class="text-xs font-medium ml-1 mb-1 block" style="color: var(--on-surface-variant);">Due Date</label>
+                    <input type="date" id="task-date" class="input w-full tabular-nums" value="${defaultDate}">
                 </div>
                 <div>
-                    <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1 mb-1 block">Priority Level</label>
+                    <label class="text-xs font-medium ml-1 mb-1 block" style="color: var(--on-surface-variant);">Priority Level</label>
                     <select id="task-priority" class="input w-full">
                         <option value="High">High Priority</option>
                         <option value="Medium" selected>Medium Priority</option>
@@ -177,8 +184,8 @@ function showAddAssignmentModal() {
             </div>
             
             <div class="flex gap-2.5">
-                <button type="button" id="task-cancel" class="flex-1 py-3 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition active:scale-95 text-xs cursor-pointer">Cancel</button>
-                <button type="button" id="task-save" class="flex-1 py-3 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition active:scale-95 text-xs cursor-pointer">Save Assignment</button>
+                <button type="button" id="task-cancel" class="btn-secondary flex-1">Cancel</button>
+                <button type="button" id="task-save" class="btn flex-1">Save Assignment</button>
             </div>
         </div>
     `;

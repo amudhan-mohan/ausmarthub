@@ -7,31 +7,35 @@ function saveNptel() {
 
 function renderNptelProfiles() {
     let html = `
-        <div class="flex items-center justify-between mb-5">
-            <div class="flex items-center gap-2">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-indigo-600 dark:text-indigo-400">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-                <h1 class="text-xl font-bold tracking-tight text-gray-800 dark:text-gray-100">NPTEL Courses</h1>
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="m3-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-semibold tracking-tight" style="color: var(--on-surface);">NPTEL Courses</h1>
             </div>
-            <div class="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 font-medium">
+            <div class="text-xs px-3 py-1 rounded-full font-semibold tabular-nums" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                 ${nptelProfiles.length} ${nptelProfiles.length === 1 ? 'Course' : 'Courses'}
             </div>
         </div>
         
-        <div class="grid gap-3">
+        <div class="space-y-3">
     `;
 
     if (nptelProfiles.length === 0) {
         html += `
-            <div class="card text-center py-10 text-gray-500 dark:text-gray-400 border-dashed border-2">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-3 opacity-50">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-                <p class="font-medium text-gray-700 dark:text-gray-300">No NPTEL courses found</p>
-                <p class="text-xs mt-1 mb-4">Create a course to start tracking internal marks.</p>
-                <button onclick="createNptelProfile()" class="btn mx-auto flex items-center justify-center gap-2 text-white dark:text-gray-900">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <div class="card text-center py-10" style="border-style: dashed;">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <p class="font-semibold text-base" style="color: var(--on-surface);">No NPTEL courses found</p>
+                <p class="text-xs mt-1 mb-4" style="color: var(--on-surface-variant);">Create a course to start tracking internal marks.</p>
+                <button onclick="createNptelProfile()" class="btn mx-auto">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <path d="M12 5v14M5 12h14"/>
                     </svg>
                     Add First Course
@@ -45,26 +49,31 @@ function renderNptelProfiles() {
             let internal = ((avg * 25) / 100).toFixed(2);
 
             html += `
-                <div class="card flex justify-between items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/5 transition border-l-4 ${internal >= 10 ? 'border-green-500' : 'border-indigo-500'}" onclick="openNptelProfile(${idx})">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#103654] via-[#1F618D] to-[#51A5D4] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-md border border-white/20">
+                <div class="card card-interactive p-4 flex justify-between items-center gap-3 cursor-pointer" onclick="openNptelProfile(${idx})">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center font-semibold text-base shrink-0" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                             ${(p.name || "C").charAt(0).toUpperCase()}
                         </div>
-                        <div>
-                            <h3 class="font-bold text-gray-800 dark:text-gray-100 text-base">${escapeHtml(p.name)}</h3>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Internal Marks: <span class="font-bold ${internal >= 10 ? 'text-green-500' : 'text-gray-800 dark:text-gray-200'}">${internal}/25</span> • ${valid.length} Entered</p>
+                        <div class="min-w-0">
+                            <h3 class="font-semibold text-base truncate" style="color: var(--on-surface);">${escapeHtml(p.name)}</h3>
+                            <div class="flex items-center gap-2 mt-1 text-xs" style="color: var(--on-surface-variant);">
+                                <span class="px-2 py-0.5 rounded-full font-semibold tabular-nums" style="${internal >= 10 ? 'background-color: var(--tertiary-container); color: var(--on-tertiary-container);' : 'background-color: var(--surface-container); color: var(--on-surface);'}">
+                                    ${internal}/25
+                                </span>
+                                <span class="tabular-nums">${valid.length} Entered</span>
+                            </div>
                         </div>
                     </div>
                     
-                    <div class="flex items-center gap-1">
-                        <button onclick="event.stopPropagation(); editNptelProfile(${idx})" class="p-2.5 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10 rounded-full transition" title="Edit Course">
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="event.stopPropagation(); editNptelProfile(${idx})" class="m3-icon-btn" style="color: var(--primary);" title="Edit Course">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                             </svg>
                         </button>
                         
-                        <button onclick="event.stopPropagation(); deleteNptelProfile(${idx})" class="p-2.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-full transition" title="Delete Course">
+                        <button onclick="event.stopPropagation(); deleteNptelProfile(${idx})" class="m3-icon-btn text-red-500" title="Delete Course">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                         </button>
                     </div>
@@ -73,8 +82,8 @@ function renderNptelProfiles() {
         });
 
         html += `
-            <button onclick="createNptelProfile()" class="btn mt-2 flex items-center justify-center gap-2 w-full">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <button onclick="createNptelProfile()" class="btn mt-2 w-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
                 Add New Course
             </button>
         `;
@@ -181,54 +190,47 @@ function renderNptelCalc() {
     let isEligible = internalMarks >= 10;
 
     let html = `
-        <div class="flex items-center justify-between mb-5">
-            <div class="flex items-center gap-2">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-indigo-600 dark:text-indigo-400">
-                    <rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line><line x1="12" y1="6" x2="12" y2="18"></line>
-                </svg>
-                <h1 class="text-xl font-bold tracking-tight text-gray-800 dark:text-gray-100 truncate w-48">${escapeHtml(profile.name)}</h1>
-            </div>
-            <div class="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 font-medium whitespace-nowrap">
-                Internal Calc
+        <!-- Summary Banner -->
+        <div class="card-primary-tonal p-5 mb-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider block opacity-80" style="color: var(--primary);">NPTEL Internal Calc</span>
+                    <h1 class="text-lg font-bold mt-0.5 truncate">${escapeHtml(profile.name)}</h1>
+                </div>
+                <div class="text-right shrink-0 px-3.5 py-2 rounded-2xl" style="background-color: var(--stat-chip-bg);">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider block opacity-75">Internal</span>
+                    <span class="text-xl font-bold tabular-nums">${internalMarks.toFixed(2)}<span class="text-xs opacity-75">/25</span></span>
+                </div>
             </div>
         </div>
 
-        <div class="card mb-5">
-            <div class="flex justify-between items-start mb-2">
+        <div class="card p-4 mb-4">
+            <div class="flex justify-between items-start mb-3 gap-2">
                 <div>
-                    <h2 class="text-lg font-bold text-gray-800 dark:text-gray-100">Assignment Scores</h2>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Enter scores out of 100. Best 8 are automatically chosen.</p>
+                    <h2 class="text-base font-semibold" style="color: var(--on-surface);">Assignment Scores</h2>
+                    <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">Enter scores out of 100. Best 8 are chosen automatically.</p>
                 </div>
                 
-                <!-- Reset Button -->
-                <button onclick="resetNptelProfile()" class="text-xs text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 px-2 py-1.5 rounded-lg transition flex items-center gap-1 shrink-0 font-bold">
+                <button onclick="resetNptelProfile()" class="text-xs font-semibold px-3 py-1.5 rounded-full text-red-500 flex items-center gap-1 shrink-0 cursor-pointer" style="background-color: rgba(220,38,38,0.1);">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"></path><path d="M21 12A9 9 0 0 0 6 5.3L3 8"></path><path d="M21 22v-6h-6"></path><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path></svg>
                     Reset
                 </button>
             </div>
             
-            <div class="grid grid-cols-3 gap-3 mb-2">
+            <div class="grid grid-cols-3 gap-2.5 mb-3">
                 ${profile.assignments.map((score, i) => `
                     <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase ml-1 mb-1">A${i + 1}</label>
-                        <input type="number" min="0" max="100" inputmode="decimal" class="input w-full text-center nptel-input font-bold" placeholder="-" value="${score}" 
+                        <label class="block text-[11px] font-semibold uppercase ml-1 mb-1 tabular-nums" style="color: var(--on-surface-variant);">A${i + 1}</label>
+                        <input type="number" min="0" max="100" inputmode="decimal" class="input w-full text-center nptel-input font-semibold tabular-nums" placeholder="-" value="${score}" 
                             onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 46"
                             onchange="updateNptelScore(${i}, this.value)">
                     </div>
                 `).join('')}
             </div>
-            <div class="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 rounded-lg mt-4 p-4">
-                <h3 class="font-semibold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                        <polyline points="14,2 14,8 20,8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                        <line x1="10" y1="9" x2="8" y2="9"/>
-                    </svg>
-                    Calculation Formula:
-                </h3>
-                <p class="text-blue-700 dark:text-blue-400 text-sm">Internal Marks = (Average of Best 8 Assignments × 25) ÷ 100</p>
+
+            <div class="card-tonal p-3.5 mt-3">
+                <div class="text-xs font-semibold mb-1" style="color: var(--primary);">Formula</div>
+                <p class="text-xs" style="color: var(--on-surface-variant);">Internal Marks = (Average of Best 8 Assignments &times; 25) &divide; 100</p>
             </div>
         </div>
     `;
