@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin id="cordova-plugin-smarthub-browser" version="1.0.0"
+    xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <name>SmartHubBrowser</name>
+    <description>Mozilla GeckoView in-app browser with uBlock Origin support for AU Smart Hub</description>
+    <license>MPL-2.0 / MIT</license>
+
+    <js-module name="SmartHubBrowser" src="www/smarthub-browser.js">
+        <clobbers target="cordova.plugins.SmartHubBrowser" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="SmartHubBrowser">
+                <param name="android-package" value="com.aucse.smarthub.browser.SmartHubBrowserPlugin" />
+            </feature>
+        </config-file>
+
+        <source-file src="src/android/SmartHubBrowserPlugin.java" target-dir="src/com/aucse/smarthub/browser" />
+    </platform>
+</plugin>

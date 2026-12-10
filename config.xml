@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.aucse.smarthub" version="1.0.18"
+<widget id="com.aucse.smarthub" version="1.0.20"
     xmlns="http://www.w3.org/ns/widgets"
     xmlns:cdv="http://cordova.apache.org/ns/1.0"
     xmlns:android="http://schemas.android.com/apk/res/android">
@@ -26,13 +26,17 @@
     <allow-navigation href="https://*/*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
+    <allow-intent href="mailto:*" />
 
-    <!-- InAppBrowser Plugin -->
+    <!-- InAppBrowser & SmartHub Browser Plugin -->
     <plugin name="cordova-plugin-inappbrowser" />
+    <plugin name="cordova-plugin-smarthub-browser" spec="./local-plugins/cordova-plugin-smarthub-browser" />
     <plugin name="cordova-plugin-vibration" />
     
     <platform name="android">
         <hook type="after_prepare" src="hooks/after_prepare/patch_inappbrowser_adblock.js" />
+        <hook type="after_prepare" src="hooks/after_prepare/add_browser_module.js" />
+        <preference name="android-minSdkVersion" value="26" />
     
         <!-- APP ICON -->
 	    <icon src="www/img/au_smart_hub.png" />
@@ -41,7 +45,7 @@
 
         <!-- Android 12+ Splash Screen Configuration (Removes Cordova Robot Logo) -->
         <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/img/splash_transparent.png" />
-        <preference name="AndroidWindowSplashScreenBackground" value="#0d2540" />
+        <preference name="AndroidWindowSplashScreenBackground" value="#0F1418" />
         <preference name="SplashScreen" value="none" />
         <preference name="SplashScreenDelay" value="0" />
         <preference name="AutoHideSplashScreen" value="true" />
@@ -56,6 +60,20 @@
         <config-file target="AndroidManifest.xml" parent="/manifest">
             <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
             <uses-permission android:name="android.permission.VIBRATE" />
+            <queries>
+                <intent>
+                    <action android:name="android.intent.action.SENDTO" />
+                    <data android:scheme="mailto" />
+                </intent>
+                <intent>
+                    <action android:name="android.intent.action.VIEW" />
+                    <data android:scheme="https" />
+                </intent>
+                <intent>
+                    <action android:name="android.intent.action.VIEW" />
+                    <data android:scheme="http" />
+                </intent>
+            </queries>
         </config-file>
     </platform>
 

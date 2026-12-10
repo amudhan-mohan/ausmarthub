@@ -207,8 +207,8 @@ function renderCGPA() {
         } else {
             return `
                 <div class="card text-center py-10">
-                    <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">No Profiles Found</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Please create a student profile to start tracking CGPA.</p>
+                    <h2 class="text-base font-bold mb-2" style="color: var(--on-surface);">No Profiles Found</h2>
+                    <p class="text-xs mb-4" style="color: var(--on-surface-variant);">Please create a student profile to start tracking CGPA.</p>
                     <button onclick="navigate('profiles')" class="btn mx-auto">
                         &larr; Go to Student Profiles
                     </button>
@@ -408,76 +408,66 @@ function renderCGPA() {
         ` : ''}
 
         <!-- CGPA Formula Card -->
-        <div class="card p-4 my-4 bg-slate-50 dark:bg-slate-900/60">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2 flex items-center gap-1.5">
+        <div class="card p-4 my-4">
+            <h3 class="font-semibold text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5" style="color: var(--on-surface-variant);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
                 CGPA Formula
             </h3>
-            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-xs font-mono text-slate-800 dark:text-slate-200 font-semibold">
+            <div class="card-tonal p-3 rounded-2xl text-xs font-mono font-semibold" style="color: var(--on-surface);">
                 CGPA = &Sigma; (Grade Point &times; Credit) / &Sigma; Credits
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-mono">
+            <p class="text-[11px] mt-2 font-mono tabular-nums" style="color: var(--on-surface-variant);">
                 Example: (10&times;4 + 9&times;3 + 8&times;3) / 10 = 9.1
             </p>
         </div>
 
         <!-- Manual Calculation Guide Section -->
         <div class="card p-4 my-4">
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <h3 class="font-semibold text-sm mb-3 flex items-center gap-2" style="color: var(--on-surface);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
                     <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"/>
-                    <path d="M18 4L20 6L18 8"/>
-                    <path d="M6 4L4 6L6 8"/>
                 </svg>
                 Manual Calculation Guide
             </h3>
             
             <!-- Semester CGPA -->
-            <div class="mb-3.5 p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+            <div class="card-tonal mb-3 p-3.5 rounded-2xl">
                 <div class="flex items-center gap-2 mb-2">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M12 8v8M8 12h8"/>
-                    </svg>
-                    <span class="font-bold text-xs text-blue-700 dark:text-blue-300">Semester CGPA</span>
+                    <span class="font-semibold text-xs" style="color: var(--primary);">Semester CGPA</span>
                 </div>
-                <div class="text-xs space-y-1.5">
-                    <div class="flex justify-between items-center p-2 bg-white/70 dark:bg-white/5 rounded-xl">
-                        <span class="text-slate-500 dark:text-slate-400">Formula:</span>
-                        <span class="font-mono font-bold text-slate-800 dark:text-slate-200">Sum of Credit Points &divide; Sum of Credit Hours</span>
+                <div class="text-xs space-y-1.5" style="color: var(--on-surface-variant);">
+                    <div class="flex justify-between items-center gap-2 p-2 rounded-xl" style="background-color: var(--surface-low);">
+                        <span>Formula:</span>
+                        <span class="font-mono font-semibold text-right" style="color: var(--on-surface);">Sum of Credit Points &divide; Sum of Credit Hours</span>
                     </div>
-                    <div class="p-2 bg-white/70 dark:bg-white/5 rounded-xl space-y-0.5 text-slate-600 dark:text-slate-300">
+                    <div class="p-2 rounded-xl space-y-0.5" style="background-color: var(--surface-low);">
                         <div>&bull; Credit Points = Grade &times; Credit Hours</div>
-                        <div>&bull; Reappear if any subject has 0 credits</div>
+                        <div>&bull; Reappear if any subject has RA</div>
                     </div>
-                    <div class="p-2 bg-white/70 dark:bg-white/5 rounded-xl flex justify-between">
-                        <span class="text-slate-500 dark:text-slate-400">Example:</span>
-                        <span class="font-mono font-bold text-slate-800 dark:text-slate-200">4 hours &times; 5 grade = 20 Credit Points</span>
+                    <div class="p-2 rounded-xl flex justify-between gap-2" style="background-color: var(--surface-low);">
+                        <span>Example:</span>
+                        <span class="font-mono font-semibold" style="color: var(--on-surface);">4 hrs &times; 10 GP = 40 Pts</span>
                     </div>
                 </div>
             </div>
             
             <!-- Overall OGPA -->
-            <div class="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/20">
+            <div class="card-tonal p-3.5 rounded-2xl">
                 <div class="flex items-center gap-2 mb-2">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5">
-                        <path d="M3 3v18h18M18 17V9M12 17V5M6 17v-3"/>
-                        <path d="M3 3L21 21"/>
-                    </svg>
-                    <span class="font-bold text-xs text-purple-700 dark:text-purple-300">Overall OGPA</span>
+                    <span class="font-semibold text-xs" style="color: var(--tertiary);">Overall OGPA</span>
                 </div>
-                <div class="text-xs space-y-1.5">
-                    <div class="flex justify-between items-center p-2 bg-white/70 dark:bg-white/5 rounded-xl">
-                        <span class="text-slate-500 dark:text-slate-400">Formula:</span>
-                        <span class="font-mono font-bold text-slate-800 dark:text-slate-200">Sum of All CGPAs &divide; Total Number of Semesters</span>
+                <div class="text-xs space-y-1.5" style="color: var(--on-surface-variant);">
+                    <div class="flex justify-between items-center gap-2 p-2 rounded-xl" style="background-color: var(--surface-low);">
+                        <span>Formula:</span>
+                        <span class="font-mono font-semibold text-right" style="color: var(--on-surface);">Sum of All CGPAs &divide; Semesters</span>
                     </div>
-                    <div class="p-2 bg-white/70 dark:bg-white/5 rounded-xl space-y-0.5 text-slate-600 dark:text-slate-300">
+                    <div class="p-2 rounded-xl space-y-0.5" style="background-color: var(--surface-low);">
                         <div>&bull; Only completed semesters included</div>
                         <div>&bull; Reappear semesters are excluded</div>
                     </div>
-                    <div class="p-2 bg-white/70 dark:bg-white/5 rounded-xl flex justify-between">
-                        <span class="text-slate-500 dark:text-slate-400">Example:</span>
-                        <span class="font-mono font-bold text-slate-800 dark:text-slate-200">OGPA = (8.5 + 7.8 + 9.2) &divide; 3 = 8.5</span>
+                    <div class="p-2 rounded-xl flex justify-between gap-2" style="background-color: var(--surface-low);">
+                        <span>Example:</span>
+                        <span class="font-mono font-semibold" style="color: var(--on-surface);">(8.5 + 7.8 + 9.2) &divide; 3 = 8.5</span>
                     </div>
                 </div>
             </div>
@@ -550,29 +540,29 @@ function renderCGPA() {
 
         <!-- CGPA Growth Strategy -->
         <div class="card p-4 my-4">
-            <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <h3 class="font-semibold text-sm mb-3 flex items-center gap-2" style="color: var(--on-surface);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
                     <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                     <polyline points="17 6 23 6 23 12"></polyline>
                 </svg>
                 CGPA Growth Strategy
             </h3>
             <div class="space-y-2">
-                <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-white/5 rounded-xl">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Priority 1</span>
-                    <span class="font-bold text-xs text-blue-600 dark:text-blue-400">4-credit subjects</span>
+                <div class="card-tonal flex items-center justify-between p-3 rounded-2xl">
+                    <span class="text-xs font-medium" style="color: var(--on-surface-variant);">Priority 1</span>
+                    <span class="font-semibold text-xs" style="color: var(--primary);">4-credit subjects</span>
                 </div>
-                <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-white/5 rounded-xl">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Priority 2</span>
-                    <span class="font-bold text-xs text-blue-600 dark:text-blue-400">3-credit subjects</span>
+                <div class="card-tonal flex items-center justify-between p-3 rounded-2xl">
+                    <span class="text-xs font-medium" style="color: var(--on-surface-variant);">Priority 2</span>
+                    <span class="font-semibold text-xs" style="color: var(--primary);">3-credit subjects</span>
                 </div>
-                <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-white/5 rounded-xl">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Priority 3</span>
-                    <span class="font-bold text-xs text-emerald-600 dark:text-emerald-400">1.5-credit labs</span>
+                <div class="card-tonal flex items-center justify-between p-3 rounded-2xl">
+                    <span class="text-xs font-medium" style="color: var(--on-surface-variant);">Priority 3</span>
+                    <span class="font-semibold text-xs" style="color: var(--tertiary);">1.5-credit labs</span>
                 </div>
-                <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-white/5 rounded-xl">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Priority 4</span>
-                    <span class="font-bold text-xs text-amber-600 dark:text-amber-400">1 & 2-credit subjects</span>
+                <div class="card-tonal flex items-center justify-between p-3 rounded-2xl">
+                    <span class="text-xs font-medium" style="color: var(--on-surface-variant);">Priority 4</span>
+                    <span class="font-semibold text-xs" style="color: var(--on-surface);">1 &amp; 2-credit subjects</span>
                 </div>
             </div>
         </div>
@@ -803,23 +793,21 @@ function renderSemester() {
                 </div>
                 <div class="text-right shrink-0 px-3.5 py-2 rounded-2xl" style="background-color: var(--stat-chip-bg);">
                     <span class="text-[10px] font-semibold uppercase tracking-wider block opacity-75">Semester GPA</span>
-                    <span class="text-2xl font-bold tabular-nums">${gpa}</span>
+                    <span id="semester-gpa-value" class="text-2xl font-bold tabular-nums">${gpa}</span>
                 </div>
             </div>
             
             <div class="flex gap-4 mt-3 pt-3 text-xs font-medium opacity-85" style="border-top: 1px solid var(--ring-track);">
                 <span class="tabular-nums">Total Subjects: <strong>${sem.subjects.length}</strong></span>
                 <span>&bull;</span>
-                <span class="tabular-nums">Total Credits: <strong>${totalCredits}</strong></span>
+                <span class="tabular-nums">Total Credits: <strong id="semester-total-credits">${totalCredits}</strong></span>
             </div>
         </div>
 
-        ${hasRA ? `
-            <div class="mb-4 p-3.5 rounded-2xl flex items-center gap-2.5 text-xs font-semibold text-red-600 dark:text-red-400" style="background-color: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.25);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                <span>Reappear (RA) detected. Clear all arrears to compute semester GPA.</span>
-            </div>
-        ` : ''}
+        <div id="semester-ra-banner" class="${hasRA ? '' : 'hidden'} mb-4 p-3.5 rounded-2xl flex items-center gap-2.5 text-xs font-semibold text-red-600 dark:text-red-400" style="background-color: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.25);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>Reappear (RA) detected. Clear all arrears to compute semester GPA.</span>
+        </div>
 
         <!-- Subjects List -->
         <div class="space-y-3 mb-4">
@@ -854,11 +842,9 @@ function renderSemester() {
                             </div>
                         </div>
 
-                        ${sub.name ? `
-                            <div class="pt-2.5" style="border-top: 1px solid var(--outline-variant);">
-                                ${getGradeImpact(sub.credit, sub.grade)}
-                            </div>
-                        ` : ''}
+                        <div id="sub-impact-${i}" class="pt-2.5 ${sub.name ? '' : 'hidden'}" style="border-top: 1px solid var(--outline-variant);">
+                            ${getGradeImpact(sub.credit, sub.grade)}
+                        </div>
                     </div>
                 </div>
             `).join("")}
@@ -891,9 +877,9 @@ function getGradeImpact(credits, grade) {
         `;
     }
     return `
-        <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-            <span>Grade Points: <strong class="font-mono text-slate-900 dark:text-white">${points} GP</strong></span>
-            <span>Total Points: <strong class="font-mono text-blue-600 dark:text-blue-400">+${totalPoints} Pts</strong></span>
+        <div class="flex items-center justify-between text-xs" style="color: var(--on-surface-variant);">
+            <span>Grade Points: <strong class="tabular-nums" style="color: var(--on-surface);">${points} GP</strong></span>
+            <span>Total Points: <strong class="tabular-nums" style="color: var(--primary);">+${totalPoints} Pts</strong></span>
         </div>
     `;
 }
@@ -909,6 +895,30 @@ function addSubject() {
     render();
 }
 
+function updateSemesterSummaryUI() {
+    let sem = (semesters && semesters[currentSemester]) ? semesters[currentSemester] : { subjects: [] };
+    let subjectsList = (sem && Array.isArray(sem.subjects)) ? sem.subjects : [];
+    let totalCredits = 0;
+    let totalPoints = 0;
+    let hasRA = false;
+
+    subjectsList.forEach(s => {
+        let credit = Number(s.credit) || 0;
+        let gp = getGP(s.grade);
+        if (s.grade === "RA") hasRA = true;
+        totalCredits += credit;
+        totalPoints += credit * gp;
+    });
+
+    let gpa = hasRA ? 'RA' : (totalCredits === 0 ? '-' : (totalPoints / totalCredits).toFixed(2));
+    const gpaEl = document.getElementById("semester-gpa-value");
+    const credEl = document.getElementById("semester-total-credits");
+    const raEl = document.getElementById("semester-ra-banner");
+    if (gpaEl) gpaEl.textContent = gpa;
+    if (credEl) credEl.textContent = totalCredits;
+    if (raEl) raEl.classList.toggle("hidden", !hasRA);
+}
+
 function updateSubject(i, key, val) {
     if (val === "") {
         semesters[currentSemester].subjects[i][key] = "";
@@ -920,23 +930,19 @@ function updateSubject(i, key, val) {
         semesters[currentSemester].subjects[i][key] = val;
     }
     save();
-    smartRender();
+    updateSemesterSummaryUI();
+    const sub = semesters[currentSemester].subjects[i];
+    const impactEl = document.getElementById(`sub-impact-${i}`);
+    if (impactEl && sub) {
+        impactEl.classList.toggle("hidden", !sub.name);
+        impactEl.innerHTML = getGradeImpact(sub.credit, sub.grade);
+    }
 }
 
 let renderTimer;
 function smartRender() {
     clearTimeout(renderTimer);
-    renderTimer = setTimeout(() => {
-        let activeEl = document.activeElement;
-        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT')) {
-            activeEl.addEventListener('blur', function onBlur() {
-                activeEl.removeEventListener('blur', onBlur);
-                setTimeout(render, 100);
-            }, { once: true });
-            return;
-        }
-        render();
-    }, 200);
+    updateSemesterSummaryUI();
 }
 
 function deleteSubject(i) {

@@ -55,7 +55,7 @@ function renderNptelProfiles() {
                             ${(p.name || "C").charAt(0).toUpperCase()}
                         </div>
                         <div class="min-w-0">
-                            <h3 class="font-semibold text-base truncate" style="color: var(--on-surface);">${escapeHtml(p.name)}</h3>
+                            <h3 class="font-semibold text-base leading-snug break-words" style="color: var(--on-surface);">${escapeHtml(p.name)}</h3>
                             <div class="flex items-center gap-2 mt-1 text-xs" style="color: var(--on-surface-variant);">
                                 <span class="px-2 py-0.5 rounded-full font-semibold tabular-nums" style="${internal >= 10 ? 'background-color: var(--tertiary-container); color: var(--on-tertiary-container);' : 'background-color: var(--surface-container); color: var(--on-surface);'}">
                                     ${internal}/25
@@ -141,9 +141,24 @@ function updateNptelScore(idx, value) {
     if (!profile.assignments || !Array.isArray(profile.assignments)) {
         profile.assignments = Array(12).fill("");
     }
-    profile.assignments[idx] = value === '' ? '' : Math.min(100, Math.max(0, parseFloat(value) || 0));
+    if (value === '') {
+        profile.assignments[idx] = '';
+    } else {
+        const num = parseFloat(value);
+        if (isNaN(num)) return;
+        profile.assignments[idx] = Math.min(100, Math.max(0, num));
+    }
     saveNptel();
-    render();
+
+    const validAssignments = profile.assignments.filter(score => score !== '').map(Number);
+    const bestAssignments = [...validAssignments].sort((a, b) => b - a).slice(0, 8);
+    const avgAssignmentScore = bestAssignments.length > 0 ? bestAssignments.reduce((a, b) => a + b, 0) / 8 : 0;
+    const internalMarks = (avgAssignmentScore * 25) / 100;
+
+    const sumEl = document.getElementById("nptel-internal-summary");
+    if (sumEl) sumEl.textContent = internalMarks.toFixed(2);
+    const resEl = document.getElementById("nptel-results-container");
+    if (resEl) resEl.innerHTML = renderNptelResultsHTML(profile);
 }
 
 function resetNptelProfile() {
@@ -169,8 +184,8 @@ function renderNptelCalc() {
         } else {
             return `
                 <div class="card text-center py-10">
-                    <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">No Course Selected</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Please select an NPTEL course from your course list.</p>
+                    <h2 class="text-base font-bold mb-2" style="color: var(--on-surface);">No Course Selected</h2>
+                    <p class="text-xs mb-4" style="color: var(--on-surface-variant);">Please select an NPTEL course from your course list.</p>
                     <button onclick="navigate('nptel-profiles')" class="btn mx-auto">
                         &larr; View NPTEL Courses
                     </button>
@@ -195,11 +210,11 @@ function renderNptelCalc() {
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <span class="text-[11px] font-semibold uppercase tracking-wider block opacity-80" style="color: var(--primary);">NPTEL Internal Calc</span>
-                    <h1 class="text-lg font-bold mt-0.5 truncate">${escapeHtml(profile.name)}</h1>
+                    <h1 class="text-lg font-bold mt-0.5 leading-snug break-words">${escapeHtml(profile.name)}</h1>
                 </div>
                 <div class="text-right shrink-0 px-3.5 py-2 rounded-2xl" style="background-color: var(--stat-chip-bg);">
                     <span class="text-[10px] font-semibold uppercase tracking-wider block opacity-75">Internal</span>
-                    <span class="text-xl font-bold tabular-nums">${internalMarks.toFixed(2)}<span class="text-xs opacity-75">/25</span></span>
+                    <span class="text-xl font-bold tabular-nums"><span id="nptel-internal-summary">${internalMarks.toFixed(2)}</span><span class="text-xs opacity-75">/25</span></span>
                 </div>
             </div>
         </div>
@@ -221,8 +236,8 @@ function renderNptelCalc() {
                 ${profile.assignments.map((score, i) => `
                     <div>
                         <label class="block text-[11px] font-semibold uppercase ml-1 mb-1 tabular-nums" style="color: var(--on-surface-variant);">A${i + 1}</label>
-                        <input type="number" min="0" max="100" inputmode="decimal" class="input w-full text-center nptel-input font-semibold tabular-nums" placeholder="-" value="${score}" 
-                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 46"
+                        <input type="number" min="0" max="100" step="any" inputmode="decimal" class="input w-full text-center nptel-input font-semibold tabular-nums" placeholder="-" value="${score}" 
+                            oninput="updateNptelScore(${i}, this.value)"
                             onchange="updateNptelScore(${i}, this.value)">
                     </div>
                 `).join('')}
@@ -235,184 +250,154 @@ function renderNptelCalc() {
         </div>
     `;
 
-    if (validAssignments.length > 0) {
-        let progressPerc = Math.min(100, (internalMarks / 25) * 100);
-
-        let statusText = isEligible ? 'Eligible' : 'Not Eligible';
-        let statusMessage = isEligible
-            ? 'Your internal marks meet the minimum requirement (≥10/25)'
-            : 'You need at least 10/25 in internal marks for certificate eligibility';
-
-        let iconSvg = isEligible
-            ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22,4 12,14.01 9,11.01"></polyline>'
-            : '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>';
-
-        let colorClass = isEligible ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400';
-        let bgClass = isEligible ? 'bg-green-100 dark:bg-green-900/20' : 'bg-red-100 dark:bg-red-900/20';
-        let borderClass = isEligible ? 'border-green-300 dark:border-green-800/50' : 'border-red-300 dark:border-red-800/50';
-        let progressColor = isEligible ? 'bg-green-500' : 'bg-red-500';
-
-        html += `
-            <div class="card !p-0 overflow-hidden mb-5">
-                <div class="bg-white dark:bg-[#101726] p-5 sm:p-6 rounded-[var(--radius-lg)]">
-                    
-                    <div class="flex items-center justify-center mb-6">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-800 dark:text-gray-100"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
-                        <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-gray-100 ml-2">Internal Marks Calculation</h2>
-                    </div>
-
-                    <!-- Best Assignments Used -->
-                    <div class="mb-6">
-                        <h3 class="text-base sm:text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">Best 8 Assignments Used (out of ${validAssignments.length} entered):</h3>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                            ${bestAssignments.map((score, index) => `
-                                <div class="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-900/30 rounded-lg p-3 text-center">
-                                    <div class="text-xs text-green-600 dark:text-green-400">Top Score ${index + 1}</div>
-                                    <div class="font-bold text-green-800 dark:text-green-300 font-mono">${score.toFixed(1)}</div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <!-- Calculation Steps -->
-                        <div class="space-y-4">
-                            <h3 class="text-base sm:text-lg font-semibold text-gray-700 dark:text-gray-300 flex items-center">
-                                <svg class="mr-2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line><line x1="12" y1="6" x2="12" y2="18"></line></svg>
-                                Calculation Steps
-                            </h3>
-                            <div class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                                <div class="flex justify-between items-center">
-                                    <span>Average of Best 8:</span>
-                                    <div class="text-right">
-                                        <span class="font-semibold text-gray-800 dark:text-gray-200 font-mono">${avgAssignmentScore.toFixed(2)}/100</span>
-                                    </div>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span>Weight (25%):</span>
-                                    <span class="font-semibold text-gray-800 dark:text-gray-200 font-mono">× 0.25</span>
-                                </div>
-                                <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
-                                    <div class="flex justify-between items-center">
-                                        <span class="font-semibold text-gray-800 dark:text-gray-200">Internal Marks:</span>
-                                        <span class="text-xl font-bold font-mono ${colorClass}">${internalMarks.toFixed(2)}/25</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Eligibility Status -->
-                        <div class="space-y-4">
-                            <h3 class="text-base sm:text-lg font-semibold text-gray-700 dark:text-gray-300 flex items-center">
-                                <svg class="mr-2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
-                                Eligibility Status
-                            </h3>
-                            <div class="p-4 rounded-lg ${bgClass} border ${borderClass}">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center ${colorClass}">
-                                        <svg class="mr-2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            ${iconSvg}
-                                        </svg>
-                                        <span class="font-semibold">${statusText}</span>
-                                    </div>
-                                    <span class="text-lg font-bold font-mono ${colorClass}">${internalMarks.toFixed(2)}/25</span>
-                                </div>
-                                <p class="text-sm mt-2 text-gray-700 dark:text-gray-300">${statusMessage}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Progress Bar -->
-                    <div class="mt-6">
-                        <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
-                            <span>Internal Marks Progress</span>
-                            <span class="font-bold text-gray-800 dark:text-gray-200 font-mono">${internalMarks.toFixed(2)}/25</span>
-                        </div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4">
-                            <div class="h-4 rounded-full transition-all duration-500 ${progressColor}" style="width: ${progressPerc}%;"></div>
-                        </div>
-                        <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            <span>0</span>
-                            <span class="${isEligible ? 'text-green-600 dark:text-green-400' : ''} font-semibold">Minimum: 10</span>
-                            <span>25</span>
-                        </div>
-                    </div>
-
-                    ${isEligible ? `
-                    <!-- Theory Minimum Mark Info -->
-                    <div class="mt-6 bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-900/30 rounded-lg p-4">
-                        <h3 class="text-base sm:text-lg font-semibold text-blue-800 dark:text-blue-300 mb-2 flex items-center">
-                            <svg class="mr-2 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14,2 14,8 20,8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
-                            Next Step: Theory Exam Requirement
-                        </h3>
-                        <div class="space-y-2 text-blue-700 dark:text-blue-400 text-sm">
-                            <p class="font-semibold">Since your internal marks are ${internalMarks.toFixed(2)}/25, you have cleared the internal requirement!</p>
-                            <div class="bg-white dark:bg-blue-950/50 rounded-lg p-3 border border-blue-300 dark:border-blue-800/50">
-                                <p class="font-medium mb-1">To get the certificate, you also need:</p>
-                                <ul class="list-disc list-inside space-y-1">
-                                    <li><strong>Theory Exam Score ≥ 30/75</strong> (40%)</li>
-                                    <li><strong>Final Combined Score ≥ 40/100</strong></li>
-                                </ul>
-                            </div>
-                            <p class="text-xs italic opacity-80">Both criteria must be satisfied individually to receive the certificate.</p>
-                        </div>
-                    </div>
-
-                    <!-- Certificate Criteria -->
-                    <div class="mt-6 bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-900/30 rounded-lg p-4">
-                        <h3 class="text-base sm:text-lg font-semibold text-purple-800 dark:text-purple-300 mb-3 flex items-center">
-                            <svg class="mr-2 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
-                            Certificate Criteria 
-                        </h3>
-                        <div class="space-y-3">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="bg-gradient-to-r from-yellow-400 to-yellow-200 dark:from-yellow-600/30 dark:to-yellow-500/30 rounded-lg p-3 text-center border border-yellow-300 dark:border-yellow-600/50">
-                                    <div class="font-bold text-yellow-900 dark:text-yellow-400 text-sm">≥ 90</div>
-                                    <div class="font-semibold text-yellow-800 dark:text-yellow-500 text-xs">Elite + Gold</div>
-                                </div>
-                                <div class="bg-gradient-to-r from-gray-300 to-gray-200 dark:from-gray-600/30 dark:to-gray-500/30 rounded-lg p-3 text-center border border-gray-300 dark:border-gray-600/50">
-                                    <div class="font-bold text-gray-700 dark:text-gray-300 text-sm">75 - 89</div>
-                                    <div class="font-semibold text-gray-600 dark:text-gray-400 text-xs">Elite + Silver</div>
-                                </div>
-                                <div class="bg-gradient-to-r from-blue-400 to-blue-200 dark:from-blue-600/30 dark:to-blue-500/30 rounded-lg p-3 text-center border border-blue-300 dark:border-blue-600/50">
-                                    <div class="font-bold text-blue-900 dark:text-blue-400 text-sm">≥ 60</div>
-                                    <div class="font-semibold text-blue-800 dark:text-blue-500 text-xs">Elite</div>
-                                </div>
-                                <div class="bg-gradient-to-r from-green-400 to-green-200 dark:from-green-600/30 dark:to-green-500/30 rounded-lg p-3 text-center border border-green-300 dark:border-green-600/50">
-                                    <div class="font-bold text-green-900 dark:text-green-400 text-sm">40 - 59</div>
-                                    <div class="font-semibold text-green-800 dark:text-green-500 text-xs">Successfully Completed</div>
-                                </div>
-                            </div>
-                            <p class="text-purple-700 dark:text-purple-400 text-[10px] italic text-center">Note: Final Score = Internal Marks (25%) + Theory Exam (75%))</p>
-                        </div>
-                    </div>
-                    ` : ''}
-
-                </div>
-            </div>
-        `;
-    }
-
     html += `
-        <div class="mt-8 bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-200 dark:border-yellow-700/50 rounded-lg p-6">
-            <h3 class="text-lg font-semibold text-yellow-800 dark:text-yellow-400 mb-2 flex items-center gap-2">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div id="nptel-results-container">
+            ${renderNptelResultsHTML(profile)}
+        </div>
+
+        <div class="card-tonal p-4 mb-4">
+            <h3 class="text-sm font-semibold mb-2 flex items-center gap-2" style="color: var(--primary);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
                     <line x1="12" y1="16" x2="12" y2="12"/>
                     <line x1="12" y1="8" x2="12.01" y2="8"/>
                 </svg>
                 About Internal Marks
             </h3>
-            <ul class="list-disc list-inside space-y-1 text-yellow-700 dark:text-yellow-300/90 text-sm">
+            <ul class="list-disc list-inside space-y-1 text-xs leading-relaxed" style="color: var(--on-surface-variant);">
                 <li>Internal marks contribute 25% to your final NPTEL score</li>
                 <li>Best 8 assignment scores out of 12 are considered</li>
                 <li>Minimum 10/25 required in internal marks for certificate eligibility</li>
                 <li>Assignments include all types: quizzes, programming, essays, etc.</li>
                 <li>Each assignment is scored out of 100</li>
-                <li><strong class="dark:text-yellow-200">Certificate requires both: Internal Marks ≥10/25 and Theory Exam ≥30/75</strong></li>
+                <li><strong style="color: var(--on-surface);">Certificate requires both: Internal Marks ≥10/25 and Theory Exam ≥30/75</strong></li>
             </ul>
         </div>
     `;
 
     return html;
+}
+
+function renderNptelResultsHTML(profile) {
+    let validAssignments = (profile.assignments || []).filter(score => score !== '').map(Number);
+    if (validAssignments.length === 0) return '';
+
+    let bestAssignments = [...validAssignments].sort((a, b) => b - a).slice(0, 8);
+    let avgAssignmentScore = bestAssignments.reduce((a, b) => a + b, 0) / 8;
+    let internalMarks = (avgAssignmentScore * 25) / 100;
+    let isEligible = internalMarks >= 10;
+    let progressPerc = Math.min(100, (internalMarks / 25) * 100);
+
+    let statusText = isEligible ? 'Eligible' : 'Not Eligible';
+    let statusMessage = isEligible
+        ? 'Your internal marks meet the minimum requirement (≥10/25)'
+        : 'You need at least 10/25 in internal marks for certificate eligibility';
+
+    let iconSvg = isEligible
+        ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22,4 12,14.01 9,11.01"></polyline>'
+        : '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>';
+
+    let badgeStyle = isEligible
+        ? 'background-color: var(--primary-container); color: var(--on-primary-container);'
+        : 'background-color: rgba(220,38,38,0.12); color: #dc2626;';
+
+    return `
+        <div class="card p-4 mb-4 space-y-5">
+            <div class="flex items-center gap-2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
+                <h2 class="text-base font-semibold" style="color: var(--on-surface);">Internal Marks Calculation</h2>
+            </div>
+
+            <!-- Best Assignments Used -->
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider mb-2.5" style="color: var(--on-surface-variant);">Best 8 Assignments Used (out of ${validAssignments.length} entered)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    ${bestAssignments.map((score, index) => `
+                        <div class="card-tonal p-2.5 text-center rounded-2xl">
+                            <div class="text-[11px]" style="color: var(--on-surface-variant);">Top ${index + 1}</div>
+                            <div class="font-bold text-sm tabular-nums mt-0.5" style="color: var(--primary);">${score.toFixed(1)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Calculation Steps -->
+            <div class="card-tonal p-3.5 space-y-2 text-xs">
+                <div class="font-semibold mb-1" style="color: var(--on-surface);">Calculation Steps</div>
+                <div class="flex justify-between items-center" style="color: var(--on-surface-variant);">
+                    <span>Average of Best 8:</span>
+                    <span class="font-semibold tabular-nums" style="color: var(--on-surface);">${avgAssignmentScore.toFixed(2)}/100</span>
+                </div>
+                <div class="flex justify-between items-center" style="color: var(--on-surface-variant);">
+                    <span>Weight (25%):</span>
+                    <span class="font-semibold tabular-nums" style="color: var(--on-surface);">&times; 0.25</span>
+                </div>
+                <div class="flex justify-between items-center pt-2" style="border-top: 1px solid var(--outline-variant);">
+                    <span class="font-semibold" style="color: var(--on-surface);">Internal Marks:</span>
+                    <span class="text-base font-bold tabular-nums" style="color: ${isEligible ? 'var(--primary)' : '#dc2626'};">${internalMarks.toFixed(2)}/25</span>
+                </div>
+            </div>
+
+            <!-- Eligibility Status -->
+            <div class="p-3.5 rounded-2xl" style="${badgeStyle}">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconSvg}</svg>
+                        <span class="text-sm font-semibold">${statusText}</span>
+                    </div>
+                    <span class="text-base font-bold tabular-nums">${internalMarks.toFixed(2)}/25</span>
+                </div>
+                <p class="text-xs mt-1.5 opacity-90">${statusMessage}</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div>
+                <div class="flex justify-between text-xs mb-1.5" style="color: var(--on-surface-variant);">
+                    <span>Internal Marks Progress</span>
+                    <span class="font-semibold tabular-nums" style="color: var(--on-surface);">${internalMarks.toFixed(2)}/25</span>
+                </div>
+                <div class="w-full rounded-full h-3 overflow-hidden" style="background-color: var(--surface-high);">
+                    <div class="h-3 rounded-full transition-all duration-300" style="width: ${progressPerc}%; background-color: ${isEligible ? 'var(--primary)' : '#dc2626'};"></div>
+                </div>
+                <div class="flex justify-between text-[11px] tabular-nums mt-1" style="color: var(--on-surface-variant);">
+                    <span>0</span>
+                    <span class="font-semibold" style="color: ${isEligible ? 'var(--primary)' : 'var(--on-surface-variant)'};">Minimum: 10</span>
+                    <span>25</span>
+                </div>
+            </div>
+
+            ${isEligible ? `
+                <div class="card-tonal p-3.5 space-y-2 text-xs">
+                    <div class="font-semibold" style="color: var(--primary);">Next Step: Theory Exam Requirement</div>
+                    <p style="color: var(--on-surface-variant);">Since your internal marks are ${internalMarks.toFixed(2)}/25, you have cleared the internal requirement.</p>
+                    <ul class="list-disc list-inside space-y-1" style="color: var(--on-surface);">
+                        <li><strong>Theory Exam Score &ge; 30/75</strong> (40%)</li>
+                        <li><strong>Final Combined Score &ge; 40/100</strong></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider mb-2.5" style="color: var(--on-surface-variant);">Certificate Criteria</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="p-3 rounded-2xl text-center" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
+                            <div class="font-bold text-sm tabular-nums">&ge; 90</div>
+                            <div class="font-medium text-[11px]">Elite + Gold</div>
+                        </div>
+                        <div class="card-tonal p-3 rounded-2xl text-center">
+                            <div class="font-bold text-sm tabular-nums" style="color: var(--on-surface);">75 - 89</div>
+                            <div class="font-medium text-[11px]" style="color: var(--on-surface-variant);">Elite + Silver</div>
+                        </div>
+                        <div class="p-3 rounded-2xl text-center" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+                            <div class="font-bold text-sm tabular-nums">&ge; 60</div>
+                            <div class="font-medium text-[11px]">Elite</div>
+                        </div>
+                        <div class="p-3 rounded-2xl text-center" style="background-color: var(--secondary-container); color: var(--on-secondary-container);">
+                            <div class="font-bold text-sm tabular-nums">40 - 59</div>
+                            <div class="font-medium text-[11px]">Completed</div>
+                        </div>
+                    </div>
+                </div>
+            ` : ''}
+        </div>
+    `;
 }

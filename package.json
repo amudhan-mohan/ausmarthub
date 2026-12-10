@@ -1,7 +1,7 @@
 {
   "name": "com.aucse.smarthub",
   "displayName": "AU Smart Hub",
-  "version": "1.0.18",
+  "version": "1.0.20",
   "description": "AU Smart Hub is an all-in-one Android student productivity suite featuring CGPA Tracker, NPTEL Tracker, Smart Notes, Timetable, Assignment Manager, Scientific Calculator, Focus Timer, and more.",
   "main": "index.js",
   "scripts": {
@@ -31,7 +31,8 @@
     "cordova-plugin-screen-orientation": "^3.0.4",
     "cordova-plugin-vibration": "^3.1.1",
     "es6-promise-plugin": "^4.2.2",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "cordova-plugin-smarthub-browser": "./local-plugins/cordova-plugin-smarthub-browser"
   },
   "cordova": {
     "platforms": [
@@ -43,7 +44,8 @@
         "ANDROIDX_CORE_VERSION": "1.12.0"
       },
       "cordova-plugin-inappbrowser": {},
-      "cordova-plugin-vibration": {}
+      "cordova-plugin-vibration": {},
+      "cordova-plugin-smarthub-browser": {}
     }
   },
   "dependencies": {

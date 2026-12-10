@@ -82,7 +82,7 @@ function renderNotesGridItems() {
             html += `
                 <div onclick="openNote(${realIndex})" class="card card-interactive flex flex-col cursor-pointer h-44 overflow-hidden relative p-3.5">
                     <div class="flex justify-between items-start gap-1 mb-1">
-                        <h3 class="font-semibold text-sm truncate flex-1" style="color: var(--on-surface);">${escapeHtml(note.title) || "Untitled Note"}</h3>
+                        <h3 class="font-semibold text-sm leading-snug break-words flex-1" style="color: var(--on-surface);">${escapeHtml(note.title) || "Untitled Note"}</h3>
                         <button onclick="event.stopPropagation(); deleteNote(${realIndex})" class="text-red-500 p-1 -mr-1 -mt-1 transition cursor-pointer" title="Delete">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
                         </button>
@@ -99,7 +99,7 @@ function renderNotesGridItems() {
             html += `
                 <div onclick="openNote(${realIndex})" class="card card-interactive flex flex-col cursor-pointer p-4">
                     <div class="flex justify-between items-start mb-1.5">
-                        <h3 class="font-semibold text-base truncate flex-1 pr-2" style="color: var(--on-surface);">${escapeHtml(note.title) || "Untitled Note"}</h3>
+                        <h3 class="font-semibold text-base leading-snug break-words flex-1 pr-2" style="color: var(--on-surface);">${escapeHtml(note.title) || "Untitled Note"}</h3>
                         <button onclick="event.stopPropagation(); deleteNote(${realIndex})" class="text-red-500 p-1 -mr-1 -mt-1 transition cursor-pointer" title="Delete">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
                         </button>

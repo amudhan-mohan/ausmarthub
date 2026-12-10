@@ -1,0 +1,10 @@
+{
+  "name": "cordova-plugin-smarthub-browser",
+  "version": "1.0.0",
+  "description": "Mozilla GeckoView in-app browser with uBlock Origin support for AU Smart Hub",
+  "cordova": {
+    "id": "cordova-plugin-smarthub-browser",
+    "platforms": ["android"]
+  },
+  "license": "MPL-2.0"
+}

@@ -164,8 +164,8 @@ function renderVisionMission() {
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Vision & Mission</h1>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Institutional & Department Objectives</p>
+                    <h1 class="text-lg font-bold tracking-tight" style="color: var(--on-surface);">Vision &amp; Mission</h1>
+                    <p class="text-[11px]" style="color: var(--on-surface-variant);">Institutional &amp; Department Objectives</p>
                 </div>
             </div>
             <div class="text-xs px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold">
@@ -203,7 +203,7 @@ function renderVisionMission() {
         ` : ''}
         ${selectedFaculty ? `
         <!-- Faculty Vision & Mission Card -->
-        <div class="card p-4 mb-4" style="border-left: 4px solid var(--primary);">
+        <div class="card p-4 mb-4">
             <div class="flex items-center gap-2.5 mb-3 pb-2.5" style="border-bottom: 1px solid var(--outline-variant);">
                 <div class="px-2.5 py-1 rounded-full font-semibold text-[11px]" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                     FAC
@@ -240,7 +240,7 @@ function renderVisionMission() {
         
         ${selectedDepartment ? `
         <!-- Department Vision & Mission Card -->
-        <div class="card p-4 mb-4" style="border-left: 4px solid var(--tertiary);">
+        <div class="card p-4 mb-4">
             <div class="flex items-center gap-2.5 mb-3 pb-2.5" style="border-bottom: 1px solid var(--outline-variant);">
                 <div class="px-2.5 py-1 rounded-full font-semibold text-[11px]" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
                     DEP

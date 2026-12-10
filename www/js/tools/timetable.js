@@ -17,10 +17,53 @@ if (!appClasses) {
 }
 
 const DAYS_OF_WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEKDAYS_MON_FRI = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 let currentDayName = DAYS_OF_WEEK[new Date().getDay()];
-let selectedTabDay = (currentDayName === "Saturday" || currentDayName === "Sunday") ? "Monday" : currentDayName;
+let selectedTabDay = (currentDayName === "Sunday") ? "Monday" : currentDayName;
 
 let currentSelectedClassId = null;
+
+function getThisWeekSaturdayKey(refDate = new Date()) {
+    const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+    const jsDay = d.getDay(); // 0=Sun..6=Sat
+    const monOffset = (jsDay + 6) % 7; // 0=Mon..6=Sun
+    d.setDate(d.getDate() - monOffset + 5); // Saturday of this Monday-first week
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+function getSaturdayFollowDay() {
+    const saved = safeJSONParse("smarthub_sat_override", null);
+    if (saved && saved.weekSatDate === getThisWeekSaturdayKey() && WEEKDAYS_MON_FRI.includes(saved.followDay)) {
+        return saved.followDay;
+    }
+    return null;
+}
+
+function setSaturdayFollowDay(dayName) {
+    if (typeof triggerHaptic === "function") triggerHaptic(10);
+    if (dayName && WEEKDAYS_MON_FRI.includes(dayName)) {
+        localStorage.setItem("smarthub_sat_override", JSON.stringify({
+            weekSatDate: getThisWeekSaturdayKey(),
+            followDay: dayName
+        }));
+        if (typeof showToast === "function") showToast(`This Saturday follows ${dayName}`);
+    } else {
+        localStorage.removeItem("smarthub_sat_override");
+        if (typeof showToast === "function") showToast("Saturday set to custom schedule");
+    }
+    render();
+}
+
+function getEffectiveDayName(dayName) {
+    if (dayName === "Saturday") {
+        const follow = getSaturdayFollowDay();
+        if (follow) return follow;
+    }
+    return dayName;
+}
 
 // ================= UTILITIES =================
 function timeToMins(timeStr) {
@@ -39,7 +82,7 @@ function formatAMPM(timeStr) {
 }
 
 function getGlobalUpNext() {
-    let today = DAYS_OF_WEEK[new Date().getDay()];
+    let today = getEffectiveDayName(DAYS_OF_WEEK[new Date().getDay()]);
     let result = { current: null, next: null };
     let allTodaysSlots = [];
 
@@ -247,8 +290,11 @@ function renderClassTimetableView(classId) {
     let currentClass = appClasses.find(c => c.id === classId);
     if (!currentClass) return renderClassListView();
 
-    let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-    let daySlots = currentClass.timetable[selectedTabDay] || [];
+    let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    let satFollowDay = selectedTabDay === "Saturday" ? getSaturdayFollowDay() : null;
+    let displayDay = satFollowDay || selectedTabDay;
+    let isInheritedSat = selectedTabDay === "Saturday" && !!satFollowDay;
+    let daySlots = currentClass.timetable[displayDay] || [];
     let classes = [...daySlots].sort((a, b) => timeToMins(a.start) - timeToMins(b.start));
 
     let html = `
@@ -268,15 +314,43 @@ function renderClassTimetableView(classId) {
             </div>
         </div>
         
-        <!-- M3 Scrollable Day Selector Chips -->
-        <div class="flex gap-2 overflow-x-auto scrollbar-hide mb-4 pb-1">
+        <!-- M3 Day Selector Chips (Mon–Sat) -->
+        <div class="grid grid-cols-6 gap-1.5 mb-4">
             ${days.map(day => `
-                <button onclick="switchTabDay('${day}')" class="flex-1 py-2 px-3 rounded-full text-xs font-semibold transition-all text-center whitespace-nowrap cursor-pointer"
+                <button onclick="switchTabDay('${day}')" class="py-2 px-1 rounded-full text-xs font-semibold transition-all text-center whitespace-nowrap cursor-pointer"
                     style="${selectedTabDay === day ? 'background-color: var(--primary); color: var(--on-primary);' : 'background-color: var(--surface-container); color: var(--on-surface-variant); border: 1px solid var(--outline-variant);'}">
                     ${day.substring(0, 3)}
                 </button>
             `).join('')}
         </div>
+
+        ${selectedTabDay === "Saturday" ? `
+            <div class="card-tonal p-3.5 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <div>
+                        <div class="text-xs font-semibold" style="color: var(--on-surface);">Saturday Day Order</div>
+                        <div class="text-[11px]" style="color: var(--on-surface-variant);">For this week only (${getThisWeekSaturdayKey()})</div>
+                    </div>
+                    ${satFollowDay ? `
+                        <button type="button" onclick="setSaturdayFollowDay(null)" class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer" style="background-color: var(--surface-low); color: var(--primary);">
+                            Clear
+                        </button>
+                    ` : ''}
+                </div>
+                <div class="grid grid-cols-6 gap-1.5">
+                    <button type="button" onclick="setSaturdayFollowDay(null)" class="py-1.5 px-1 rounded-full text-[11px] font-semibold text-center cursor-pointer"
+                        style="${!satFollowDay ? 'background-color: var(--primary); color: var(--on-primary);' : 'background-color: var(--surface-low); color: var(--on-surface-variant);'}">
+                        Own
+                    </button>
+                    ${WEEKDAYS_MON_FRI.map(wd => `
+                        <button type="button" onclick="setSaturdayFollowDay('${wd}')" class="py-1.5 px-1 rounded-full text-[11px] font-semibold text-center cursor-pointer"
+                            style="${satFollowDay === wd ? 'background-color: var(--tertiary-container); color: var(--on-tertiary-container);' : 'background-color: var(--surface-low); color: var(--on-surface-variant);'}">
+                            ${wd.substring(0, 3)}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        ` : ''}
         
         <div class="space-y-2.5 mb-4">
     `;
@@ -284,14 +358,22 @@ function renderClassTimetableView(classId) {
     if (classes.length === 0) {
         html += `
             <div class="card text-center py-10" style="border-style: dashed;">
-                <p class="font-semibold text-sm" style="color: var(--on-surface);">No periods scheduled for ${selectedTabDay}</p>
-                <p class="text-xs mt-1" style="color: var(--on-surface-variant);">Tap below to add a subject slot</p>
+                <p class="font-semibold text-sm" style="color: var(--on-surface);">No periods scheduled for ${isInheritedSat ? satFollowDay : selectedTabDay}</p>
+                <p class="text-xs mt-1" style="color: var(--on-surface-variant);">${isInheritedSat ? `Switch to ${satFollowDay} or tap Own to add Saturday slots` : 'Tap below to add a subject slot'}</p>
             </div>
         `;
     } else {
+        if (isInheritedSat) {
+            html += `
+                <div class="px-3.5 py-2 rounded-2xl text-xs font-medium flex items-center justify-between gap-2" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
+                    <span>Following <strong>${satFollowDay}</strong>'s timetable for this Saturday</span>
+                    <button type="button" onclick="switchTabDay('${satFollowDay}')" class="font-semibold underline shrink-0 cursor-pointer">Edit ${satFollowDay.substring(0, 3)}</button>
+                </div>
+            `;
+        }
         classes.forEach((c, idx) => {
             html += `
-                <div class="card p-3.5 flex justify-between items-center" style="border-left: 4px solid var(--primary);">
+                <div class="card p-3.5 flex justify-between items-center">
                     <div class="flex-1 min-w-0 pr-2">
                         <div class="flex items-center gap-2 mb-1 flex-wrap">
                             <span class="text-xs font-semibold tabular-nums" style="color: var(--primary);">${formatAMPM(c.start)} – ${formatAMPM(c.end)}</span>
@@ -299,14 +381,16 @@ function renderClassTimetableView(classId) {
                         </div>
                         <h3 class="text-sm font-semibold" style="color: var(--on-surface);">${escapeHtml(c.subject)}</h3>
                     </div>
-                    <div class="flex gap-0.5 shrink-0">
-                        <button onclick="showEditSlotModal('${classId}', '${selectedTabDay}', ${idx})" class="m3-icon-btn" style="color: var(--primary);" title="Edit">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                        </button>
-                        <button onclick="deleteSlot('${classId}', '${selectedTabDay}', ${idx})" class="m3-icon-btn text-red-500" title="Delete">
-                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                        </button>
-                    </div>
+                    ${!isInheritedSat ? `
+                        <div class="flex gap-0.5 shrink-0">
+                            <button onclick="showEditSlotModal('${classId}', '${selectedTabDay}', ${idx})" class="m3-icon-btn" style="color: var(--primary);" title="Edit">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                            </button>
+                            <button onclick="deleteSlot('${classId}', '${selectedTabDay}', ${idx})" class="m3-icon-btn text-red-500" title="Delete">
+                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            </button>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         });
@@ -421,6 +505,7 @@ function showAddSlotModal(classId) {
         if (newStartMins >= newEndMins) return showToast("End time must be after start time");
 
         let currentClass = appClasses.find(c => c.id === classId);
+        if (!currentClass.timetable[selectedTabDay]) currentClass.timetable[selectedTabDay] = [];
 
         let hasOverlap = currentClass.timetable[selectedTabDay].some(c => {
             return (newStartMins < timeToMins(c.end)) && (newEndMins > timeToMins(c.start));

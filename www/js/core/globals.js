@@ -77,6 +77,11 @@ function applyTheme() {
     }
 
     localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    try {
+        if (window.cordova && window.cordova.plugins && window.cordova.plugins.SmartHubBrowser && typeof window.cordova.plugins.SmartHubBrowser.setSystemBars === "function") {
+            window.cordova.plugins.SmartHubBrowser.setSystemBars(isDarkMode);
+        }
+    } catch (e) {}
     render();
 }
 
@@ -156,4 +161,36 @@ function isNewerVersion(current, latest) {
         if (latestParts[i] < (currParts[i] || 0)) return false;
     }
     return false;
+}
+
+// ================= EXTERNAL LINK & EMAIL LAUNCHER =================
+function openExternalLink(url) {
+    if (!url) return;
+    if (typeof triggerHaptic === "function") triggerHaptic(10);
+
+    try {
+        if (window.cordova && window.cordova.plugins && window.cordova.plugins.SmartHubBrowser && typeof window.cordova.plugins.SmartHubBrowser.openExternal === "function") {
+            window.cordova.plugins.SmartHubBrowser.openExternal(
+                url,
+                function () {},
+                function () {
+                    if (url.startsWith("mailto:")) {
+                        const email = url.replace(/^mailto:/i, "").split("?")[0];
+                        if (typeof copyTextSafe === "function") copyTextSafe(email);
+                        else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).catch(() => {});
+                        if (typeof showToast === "function") showToast(`No email app found — copied ${email}`);
+                    } else {
+                        window.open(url, "_system");
+                    }
+                }
+            );
+            return;
+        }
+    } catch (e) {}
+
+    if (url.startsWith("mailto:")) {
+        window.location.href = url;
+    } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+    }
 }

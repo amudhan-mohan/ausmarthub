@@ -265,8 +265,15 @@ function render() {
         }
         app.className = "m-0 p-0 max-w-full w-full h-full overflow-hidden";
 
-        if (currentScreen === "scientific-calc" && window.screen && screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock('landscape').catch(e => console.log("Landscape lock note:", e));
+        if (currentScreen === "scientific-calc") {
+            try {
+                if (window.cordova && window.cordova.plugins && window.cordova.plugins.SmartHubBrowser && typeof window.cordova.plugins.SmartHubBrowser.setOrientation === "function") {
+                    window.cordova.plugins.SmartHubBrowser.setOrientation("landscape");
+                }
+            } catch (e) {}
+            if (window.screen && screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(e => console.log("Landscape lock note:", e));
+            }
         }
     } else {
         if (header) {
@@ -287,6 +294,11 @@ function render() {
             app.className = "flex-1 w-full max-w-xl mx-auto px-4 py-3 pb-[84px] focus:outline-none overflow-y-auto custom-scrollbar";
         }
 
+        try {
+            if (window.cordova && window.cordova.plugins && window.cordova.plugins.SmartHubBrowser && typeof window.cordova.plugins.SmartHubBrowser.setOrientation === "function") {
+                window.cordova.plugins.SmartHubBrowser.setOrientation("unspecified");
+            }
+        } catch (e) {}
         if (window.screen && screen.orientation && screen.orientation.unlock) {
             try { screen.orientation.unlock(); } catch (e) {}
         }

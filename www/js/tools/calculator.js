@@ -536,16 +536,16 @@ function renderCalcHistory() {
     const container = document.getElementById("calc-history-container");
     if (!container) return;
     if (!calcHistory.length) {
-        container.innerHTML = `<div class="text-center text-sm text-slate-400 dark:text-slate-500 py-6 font-medium">No history yet</div>`;
+        container.innerHTML = `<div class="text-center text-sm py-6 font-medium" style="color: var(--on-surface-variant);">No history yet</div>`;
         return;
     }
     container.innerHTML = calcHistory.map((item, index) => `
-        <div class="flex items-center justify-between bg-slate-50 dark:bg-white/[0.03] p-2.5 rounded-xl border border-slate-100 dark:border-white/5 transition active:scale-[0.99]">
+        <div class="card-tonal flex items-center justify-between p-3 rounded-2xl transition active:scale-[0.99]">
             <div class="text-left cursor-pointer flex-1 pl-1" onclick="useHistoryValue('${item.result}')">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">${item.expression} =</div>
-                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 font-mono">${item.result}</div>
+                <div class="text-[11px] font-mono tabular-nums" style="color: var(--on-surface-variant);">${item.expression} =</div>
+                <div class="text-sm font-bold font-mono tabular-nums" style="color: var(--on-surface);">${item.result}</div>
             </div>
-            <button onclick="event.stopPropagation();deleteHistoryItem(${index})" class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition" title="Delete">
+            <button onclick="event.stopPropagation();deleteHistoryItem(${index})" class="m3-icon-btn text-red-500" title="Delete">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
             </button>
         </div>
@@ -855,7 +855,7 @@ function renderCalculator() {
 
         <div class="calc-card-main">
             <div class="flex justify-between items-center mb-3">
-                <h3 class="font-bold text-sm flex items-center gap-2 text-slate-800 dark:text-slate-200">
+                <h3 class="font-bold text-sm flex items-center gap-2" style="color: var(--on-surface);">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     History
                 </h3>

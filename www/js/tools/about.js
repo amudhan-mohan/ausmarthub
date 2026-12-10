@@ -31,12 +31,12 @@ function renderAboutApp() {
                 <p class="text-xs leading-relaxed opacity-90">
                     AU Smart Hub is an independent, offline-first mobile toolkit crafted specifically for students of Annamalai University (AU). Born out of real challenges faced in university classrooms and laboratories, it streamlines GPA calculations, arrear tracking, timetable planning, and academic productivity in one fast, private app.
                 </p>
-                <div class="flex items-center gap-2 mt-4 pt-3 flex-wrap" style="border-top: 1px solid var(--ring-track);">
-                    <button onclick="checkForUpdates()" class="btn py-2 px-4 text-xs" style="min-height: 36px;">
+                <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3" style="border-top: 1px solid var(--ring-track);">
+                    <button onclick="checkForUpdates()" class="btn w-full py-2 px-3 text-xs" style="min-height: 40px;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
                         <span>Check Updates</span>
                     </button>
-                    <button onclick="navigate('more-tools')" class="btn-secondary py-2 px-4 text-xs" style="min-height: 36px; background-color: var(--stat-chip-bg) !important;">
+                    <button onclick="navigate('more-tools')" class="btn-secondary w-full py-2 px-3 text-xs" style="min-height: 40px; background-color: var(--stat-chip-bg) !important;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         <span>Explore All Tools</span>
                     </button>
@@ -44,7 +44,7 @@ function renderAboutApp() {
             </div>
 
             <!-- Unofficial Project Notice -->
-            <div class="card p-3.5 border-l-4 border-l-amber-500 bg-amber-50/40 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/40">
+            <div class="card p-3.5 bg-amber-50/40 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/40">
                 <div class="flex items-start gap-2.5">
                     <div class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -64,46 +64,46 @@ function renderAboutApp() {
                     <div class="w-7 h-7 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     </div>
-                    <h3 class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Why AU Smart Hub Was Built</h3>
+                    <h3 class="text-sm font-semibold" style="color: var(--on-surface);">Why AU Smart Hub Was Built</h3>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5">
-                        <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
-                            <svg class="text-emerald-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div class="card-tonal p-3 rounded-2xl">
+                        <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--on-surface);">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);"><polyline points="20 6 9 17 4 12"/></svg>
                             <span>Annamalai University Grading</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                        <p class="text-[11px] mt-1 leading-snug" style="color: var(--on-surface-variant);">
                             Calibrated to AU's official 10-point scale (S, A, B, C, D, E, RA) with accurate arrear impact modeling and target CGPA forecaster.
                         </p>
                     </div>
 
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5">
-                        <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
-                            <svg class="text-sky-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>Engineering & Lab Tools</span>
+                    <div class="card-tonal p-3 rounded-2xl">
+                        <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--on-surface);">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Engineering &amp; Lab Tools</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                        <p class="text-[11px] mt-1 leading-snug" style="color: var(--on-surface-variant);">
                             Built-in 50-key scientific calculator with Web Audio sound feedback, and CO-PO attainment calculator for NBA compliance.
                         </p>
                     </div>
 
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5">
-                        <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
-                            <svg class="text-indigo-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div class="card-tonal p-3 rounded-2xl">
+                        <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--on-surface);">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);"><polyline points="20 6 9 17 4 12"/></svg>
                             <span>Daily Academic Schedule</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                        <p class="text-[11px] mt-1 leading-snug" style="color: var(--on-surface-variant);">
                             Interactive department timetable with automatic live day highlighting, assignment countdowns, and quick note editor.
                         </p>
                     </div>
 
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5">
-                        <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
-                            <svg class="text-purple-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div class="card-tonal p-3 rounded-2xl">
+                        <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--on-surface);">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);"><polyline points="20 6 9 17 4 12"/></svg>
                             <span>NPTEL Online Calculator</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                        <p class="text-[11px] mt-1 leading-snug" style="color: var(--on-surface-variant);">
                             Easily compute 25% assignment score and 75% proctored exam weightages for NPTEL/SWAYAM certification courses.
                         </p>
                     </div>
@@ -111,14 +111,14 @@ function renderAboutApp() {
             </div>
 
             <!-- 100% Privacy Guarantee -->
-            <div class="card p-4 border-l-4 border-l-emerald-500">
+            <div class="card p-4">
                 <div class="flex items-start gap-3">
                     <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Zero Cloud Storage · 100% On-Device Privacy</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        <h4 class="text-sm font-semibold" style="color: var(--on-surface);">Zero Cloud Storage · 100% On-Device Privacy</h4>
+                        <p class="text-xs mt-1 leading-relaxed" style="color: var(--on-surface-variant);">
                             Your grades, timetable, profiles, and notes are never transmitted over the internet. Everything is safely preserved inside your device's sandboxed local storage without tracking, analytics, or advertisements.
                         </p>
                     </div>
@@ -127,28 +127,39 @@ function renderAboutApp() {
 
             <!-- App Meta Details -->
             <div class="card p-4">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Technical Specifications</h4>
+                <h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--on-surface-variant);">Technical Specifications</h4>
                 <div class="space-y-2 text-xs">
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/5">
-                        <span class="text-slate-500 dark:text-slate-400">Application Name</span>
-                        <span class="font-bold text-slate-800 dark:text-slate-200">AU Smart Hub</span>
+                    <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid var(--outline-variant);">
+                        <span style="color: var(--on-surface-variant);">Application Name</span>
+                        <span class="font-semibold" style="color: var(--on-surface);">AU Smart Hub</span>
                     </div>
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/5">
-                        <span class="text-slate-500 dark:text-slate-400">Package Identifier</span>
-                        <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">com.aucse.smarthub</span>
+                    <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid var(--outline-variant);">
+                        <span style="color: var(--on-surface-variant);">Package Identifier</span>
+                        <span class="font-mono text-[11px] font-semibold" style="color: var(--on-surface);">com.aucse.smarthub</span>
                     </div>
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/5">
-                        <span class="text-slate-500 dark:text-slate-400">Target University</span>
-                        <span class="font-bold text-slate-800 dark:text-slate-200">Annamalai University (AU)</span>
+                    <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid var(--outline-variant);">
+                        <span style="color: var(--on-surface-variant);">Target University</span>
+                        <span class="font-semibold" style="color: var(--on-surface);">Annamalai University (AU)</span>
                     </div>
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/5">
-                        <span class="text-slate-500 dark:text-slate-400">Installed Version</span>
-                        <span class="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">v${version}</span>
+                    <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid var(--outline-variant);">
+                        <span style="color: var(--on-surface-variant);">Installed Version</span>
+                        <span class="font-mono text-[11px] font-semibold tabular-nums" style="color: var(--primary);">v${version}</span>
                     </div>
-                    <div class="flex items-center justify-between py-1.5">
-                        <span class="text-slate-500 dark:text-slate-400">Mobile Architecture</span>
-                        <span class="font-bold text-slate-800 dark:text-slate-200">Cordova + Vanilla JavaScript Engine</span>
+                    <div class="flex items-center justify-between py-2">
+                        <span style="color: var(--on-surface-variant);">Mobile Architecture</span>
+                        <span class="font-semibold" style="color: var(--on-surface);">Cordova + Vanilla JavaScript Engine</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- Open-Source Notices -->
+            <div class="card p-4">
+                <h4 class="text-xs font-semibold uppercase tracking-wider mb-2.5" style="color: var(--on-surface-variant);">Open-Source Notices</h4>
+                <div class="card-tonal p-3.5 text-xs space-y-1.5">
+                    <div class="font-semibold" style="color: var(--on-surface);">Mozilla GeckoView</div>
+                    <p class="leading-relaxed" style="color: var(--on-surface-variant);">
+                        This application bundles Mozilla GeckoView, which is licensed under the <strong>Mozilla Public License, v. 2.0 (MPL 2.0)</strong>. You can obtain a copy of the MPL 2.0 at <span class="underline">https://mozilla.org/MPL/2.0/</span>.
+                    </p>
                 </div>
             </div>
         </div>
@@ -872,7 +883,7 @@ async function fetchAndRenderGitHubReleases() {
                                         ${isCurrent ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Installed</span>' : ''}
                                         ${i === 0 ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-500/30">Latest</span>' : ''}
                                     </div>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${rel.name || 'Release ' + tag}</p>
+                                    <p class="text-[11px] leading-snug break-words mt-0.5" style="color: var(--on-surface-variant);">${rel.name || 'Release ' + tag}</p>
                                 </div>
                                 <div class="text-right shrink-0">
                                     <div class="text-[10px] text-slate-400">${date}</div>
@@ -964,32 +975,32 @@ function renderAboutDev() {
 
             <!-- Feedback & Collaboration -->
             <div class="card p-4">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Get in Touch</h4>
-                <div class="space-y-2">
-                    <button onclick="window.open('https://github.com/amudhan-mohan/ausmarthub/issues', '_system')" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5 flex items-center justify-between text-left hover:bg-slate-100 dark:hover:bg-white/[0.06] transition">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-7 h-7 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center shrink-0">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--on-surface-variant);">Get in Touch</h4>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="openExternalLink('https://github.com/amudhan-mohan/ausmarthub/issues')" class="card-tonal w-full p-3.5 rounded-2xl flex items-center justify-between text-left cursor-pointer active:scale-[0.985] transition-transform">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background-color: rgba(220, 38, 38, 0.12); color: #dc2626;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                             </div>
-                            <div>
-                                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Report a Bug / Request a Feature</div>
-                                <div class="text-[11px] text-slate-400">Open an issue on GitHub Tracker</div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold" style="color: var(--on-surface);">Report a Bug / Request a Feature</div>
+                                <div class="text-[11px] mt-0.5" style="color: var(--on-surface-variant);">Open an issue on GitHub Tracker</div>
                             </div>
                         </div>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="text-slate-400"><polyline points="9 18 15 12 9 6"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0" style="color: var(--on-surface-variant);"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
 
-                    <button onclick="window.open('mailto:hello@amudhanmohan.in?subject=AU%20Smart%20Hub%20Feedback', '_system')" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5 flex items-center justify-between text-left hover:bg-slate-100 dark:hover:bg-white/[0.06] transition">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <button type="button" onclick="openExternalLink('mailto:hello@amudhanmohan.in?subject=AU%20Smart%20Hub%20Feedback')" class="card-tonal w-full p-3.5 rounded-2xl flex items-center justify-between text-left cursor-pointer active:scale-[0.985] transition-transform">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                             </div>
-                            <div>
-                                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Send Direct Feedback</div>
-                                <div class="text-[11px] text-slate-400">hello@amudhanmohan.in</div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold" style="color: var(--on-surface);">Send Direct Feedback</div>
+                                <div class="text-[11px] mt-0.5" style="color: var(--on-surface-variant);">hello@amudhanmohan.in</div>
                             </div>
                         </div>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="text-slate-400"><polyline points="9 18 15 12 9 6"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0" style="color: var(--on-surface-variant);"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                 </div>
             </div>

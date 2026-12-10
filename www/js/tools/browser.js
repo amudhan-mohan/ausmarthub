@@ -52,6 +52,41 @@ if (_storedBrowserMode === "embedded" || _storedBrowserMode === "auto" || _store
     _storedBrowserMode = null;
 }
 let browserOpenMode = _storedBrowserMode === "reader" ? "reader" : "live";
+let isGeckoAdBlockEnabled = safeJSONParse("smarthub_gecko_adblock", true);
+
+function toggleGeckoAdBlock() {
+    isGeckoAdBlockEnabled = !isGeckoAdBlockEnabled;
+    localStorage.setItem("smarthub_gecko_adblock", JSON.stringify(isGeckoAdBlockEnabled));
+    triggerHaptic(10);
+    if (window.cordova && window.cordova.plugins && window.cordova.plugins.SmartHubBrowser) {
+        window.cordova.plugins.SmartHubBrowser.setAdBlockEnabled(isGeckoAdBlockEnabled);
+    }
+    showToast(isGeckoAdBlockEnabled ? "Ad blocking: On" : "Ad blocking: Off");
+    render();
+}
+
+function syncNativeBrowserHistory(url, title) {
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    currentBrowserUrl = url;
+    if (title) currentBrowserTitle = title;
+    const cleanTitle = title || currentBrowserTitle || url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+
+    let existingIdx = browserHistory.findIndex(h => h.url === url);
+    if (existingIdx !== -1) {
+        if (!title && browserHistory[existingIdx].title) {
+            // Preserve existing title if only URL event fired
+            const prevTitle = browserHistory[existingIdx].title;
+            browserHistory.splice(existingIdx, 1);
+            browserHistory.unshift({ url, title: prevTitle, time: Date.now() });
+        } else {
+            browserHistory.splice(existingIdx, 1);
+            browserHistory.unshift({ url, title: cleanTitle, time: Date.now() });
+        }
+    } else {
+        browserHistory.unshift({ url, title: cleanTitle, time: Date.now() });
+    }
+    saveBrowserHistory();
+}
 
 function setBrowserOpenMode(mode) {
     browserOpenMode = mode;
@@ -440,7 +475,13 @@ function openWebUrl(url, title = "") {
         return;
     }
 
-    // On Cordova, ALWAYS use native InAppBrowser (never blocked by X-Frame-Options/CSP)
+    // On Cordova, prefer native GeckoView SmartHubBrowser when available, fallback to InAppBrowser
+    if (window.cordova && window.cordova.plugins && window.cordova.plugins.SmartHubBrowser) {
+        launchGeckoBrowser(url);
+        return;
+    }
+
+    // Fallback: existing InAppBrowser path
     if (window.cordova && window.cordova.InAppBrowser) {
         launchAdBlockInAppBrowser(url);
         return;
@@ -450,6 +491,63 @@ function openWebUrl(url, title = "") {
     const win = window.open(url, "_blank", "noopener,noreferrer");
     if (!win) {
         showToast("Popup blocked — please allow popups to open this link");
+    }
+}
+
+function updateModuleInstallBanner(visible, progress = 0, message = "") {
+    const banner = document.getElementById("browser-module-progress");
+    const msgEl = document.getElementById("browser-module-progress-msg");
+    const barEl = document.getElementById("browser-module-progress-bar");
+    if (!banner) return;
+    if (!visible) {
+        banner.classList.add("hidden");
+        return;
+    }
+    banner.classList.remove("hidden");
+    if (msgEl && message) msgEl.textContent = message;
+    if (barEl) barEl.style.width = `${Math.max(0, Math.min(100, Number(progress) || 0))}%`;
+}
+
+function launchGeckoBrowser(url = currentBrowserUrl) {
+    if (!url) return;
+    try {
+        window.cordova.plugins.SmartHubBrowser.open(
+            url,
+            { adBlockEnabled: isGeckoAdBlockEnabled },
+            function (ev) {
+                if (!ev || !ev.type) return;
+                if (ev.type === "install_progress") {
+                    if (ev.status === "installed") {
+                        updateModuleInstallBanner(false);
+                    } else {
+                        updateModuleInstallBanner(true, ev.progress || 0, ev.message || "Downloading Study Browser...");
+                    }
+                } else if (ev.type === "fallback") {
+                    updateModuleInstallBanner(false);
+                    showToast("Using built-in fallback browser...");
+                    launchAdBlockInAppBrowser(ev.url || url);
+                } else if (ev.type === "url" && ev.url) {
+                    syncNativeBrowserHistory(ev.url, null);
+                } else if (ev.type === "title" && ev.title) {
+                    syncNativeBrowserHistory(ev.url || currentBrowserUrl, ev.title);
+                } else if (ev.type === "adblock" && ev.message) {
+                    if (/unavailable|failed|error/i.test(ev.message)) {
+                        showToast(ev.message);
+                    }
+                } else if (ev.type === "closed") {
+                    updateModuleInstallBanner(false);
+                    if (currentScreen === "study-browser") render();
+                }
+            },
+            function () {
+                updateModuleInstallBanner(false);
+                // Fallback to InAppBrowser if native GeckoView fails to launch
+                launchAdBlockInAppBrowser(url);
+            }
+        );
+    } catch (e) {
+        updateModuleInstallBanner(false);
+        launchAdBlockInAppBrowser(url);
     }
 }
 
@@ -860,10 +958,21 @@ function renderStudyBrowser() {
                 </div>
             </div>
 
-            <!-- Ad-Shield Badge -->
-            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold text-xs" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+            <!-- Ad-Shield Toggle (Ad blocking: On/Off) -->
+            <button type="button" onclick="toggleGeckoAdBlock()" class="flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold text-xs cursor-pointer active:scale-95 transition-transform"
+                style="${isGeckoAdBlockEnabled ? 'background-color: var(--primary-container); color: var(--on-primary-container);' : 'background-color: var(--surface-container); color: var(--on-surface-variant); border: 1px solid var(--outline-variant);'}">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                <span>Ad-Shield ON</span>
+                <span>Ad blocking: ${isGeckoAdBlockEnabled ? 'On' : 'Off'}</span>
+            </button>
+        </div>
+
+        <!-- On-Demand Browser Module Download Progress -->
+        <div id="browser-module-progress" class="hidden card p-3.5 mb-4" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <span id="browser-module-progress-msg" class="text-xs font-semibold">Downloading Study Browser...</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--ring-track);">
+                <div id="browser-module-progress-bar" class="h-full rounded-full transition-all duration-200" style="width: 0%; background-color: var(--primary);"></div>
             </div>
         </div>
 
@@ -892,7 +1001,7 @@ function renderStudyBrowser() {
                 <!-- Engine Selector Tabs -->
                 <div class="space-y-1.5 pt-2" style="border-top: 1px solid var(--outline-variant);">
                     <div class="text-[11px] font-semibold" style="color: var(--on-surface-variant);">Search Engine:</div>
-                    <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-hide py-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5 py-0.5">
                         ${Object.keys(SEARCH_ENGINES).map(key => `
                             <button type="button" data-engine="${key}" onclick="setSearchEngine('${key}')" 
                                 class="search-engine-tab px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap cursor-pointer"
@@ -926,10 +1035,10 @@ function renderStudyBrowser() {
                 <span class="text-xs tabular-nums" style="color: var(--on-surface-variant);">${browserBookmarks.length} Shortcuts</span>
             </div>
             
-            <div class="grid grid-cols-3 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
                 ${browserBookmarks.map((b, idx) => `
                     <div onclick="openBookmarkByIndex(${idx})" 
-                        class="card card-interactive p-3 flex flex-col items-center justify-center text-center cursor-pointer relative">
+                        class="card card-interactive p-2 flex flex-col items-center justify-center text-center cursor-pointer relative">
                         <button type="button" onclick="event.stopPropagation(); openBookmarkExternalByIndex(${idx})" title="Open in Chrome"
                             class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full flex items-center justify-center opacity-70 hover:opacity-100 cursor-pointer"
                             style="background-color: var(--surface-container); color: var(--on-surface-variant);">
@@ -938,7 +1047,7 @@ function renderStudyBrowser() {
                         <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-xs mb-1.5" style="background-color: var(--primary-container); color: var(--on-primary-container);">
                             ${b.title.substring(0, 2).toUpperCase()}
                         </div>
-                        <span class="text-xs font-medium leading-tight w-full" style="color: var(--on-surface);">${escapeHtml(b.title)}</span>
+                        <span class="text-[11px] font-medium leading-tight w-full break-words" style="color: var(--on-surface);">${escapeHtml(b.title)}</span>
                     </div>
                 `).join('')}
             </div>

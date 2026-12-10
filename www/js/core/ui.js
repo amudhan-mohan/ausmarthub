@@ -55,10 +55,10 @@ function showUpdateDialog(version, changelog, apkUrl, releasePageUrl) {
                 .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:#51A5D4;text-decoration:underline;" target="_blank">$1</a>');
         }
 
-        const accent    = isDark ? '#7dd3fc' : '#1F618D';
-        const itemColor = isDark ? '#cbd5e1' : '#334155';
-        const paraColor = isDark ? '#94a3b8' : '#64748b';
-        const codeStyle = isDark ? 'background:#1e3048;color:#7dd3fc' : 'background:#eff6ff;color:#1d4ed8';
+        const accent    = 'var(--primary)';
+        const itemColor = 'var(--on-surface)';
+        const paraColor = 'var(--on-surface-variant)';
+        const codeStyle = 'background:var(--primary-container);color:var(--on-primary-container)';
 
         let html = '';
         const lines = md.split('\n');
@@ -94,7 +94,7 @@ function showUpdateDialog(version, changelog, apkUrl, releasePageUrl) {
             // Horizontal rule
             } else if (/^---+$|^\*\*\*+$/.test(trimmed)) {
                 if (inList) { html += '</ul>'; inList = false; }
-                html += `<hr style="border:none;border-top:1px solid ${isDark?'#1e3048':'#e2e8f0'};margin:8px 0;">`;
+                html += `<hr style="border:none;border-top:1px solid var(--outline-variant);margin:8px 0;">`;
 
             // Normal paragraph
             } else {
@@ -104,7 +104,7 @@ function showUpdateDialog(version, changelog, apkUrl, releasePageUrl) {
             }
         }
         if (inList) html += '</ul>';
-        return html || '<p style="color:#94a3b8;font-size:0.8rem;margin:0;">See GitHub release page for full details.</p>';
+        return html || '<p style="color:var(--on-surface-variant);font-size:0.8rem;margin:0;">See GitHub release page for full details.</p>';
     }
 
     const overlay = document.createElement('div');
@@ -114,7 +114,7 @@ function showUpdateDialog(version, changelog, apkUrl, releasePageUrl) {
         'display:flex', 'align-items:flex-end', 'justify-content:center',
         'background:rgba(0,0,0,0.55)', 'backdrop-filter:blur(6px)',
         '-webkit-backdrop-filter:blur(6px)',
-        'opacity:0', 'transition:opacity 0.24s ease'
+        'opacity:0', 'transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1)'
     ].join(';');
 
     overlay.innerHTML = `
@@ -126,11 +126,12 @@ function showUpdateDialog(version, changelog, apkUrl, releasePageUrl) {
     overflow:hidden;max-height:92dvh;
     display:flex;flex-direction:column;
     transform:translateY(100%);
-    transition:transform 0.3s cubic-bezier(0.2,0,0,1);
+    transition:transform 0.42s cubic-bezier(0.32,0.72,0,1);
     border:1px solid var(--outline-variant);border-bottom:none;">
 
     <!-- M3 TONAL HEADER -->
-    <div style="background:var(--primary-container);color:var(--on-primary-container);padding:1.35rem 1.35rem 1.25rem;position:relative;flex-shrink:0;">
+    <div style="background:var(--primary-container);color:var(--on-primary-container);padding:0.65rem 1.35rem 1.25rem;position:relative;flex-shrink:0;">
+        <div style="width:36px;height:4px;border-radius:9999px;background:var(--outline-variant);margin:0 auto 12px;opacity:0.75;"></div>
         <button id="upd-close" class="m3-icon-btn" style="position:absolute;top:12px;right:12px;color:var(--on-primary-container);" aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
@@ -187,7 +188,7 @@ function showUpdateDialog(version, changelog, apkUrl, releasePageUrl) {
             <span id="upd-dl-pct" style="font-size:0.75rem;font-weight:700;color:var(--on-surface);font-variant-numeric:tabular-nums;">0%</span>
         </div>
         <div style="height:6px;background:var(--surface-high);border-radius:9999px;overflow:hidden;margin-bottom:5px;">
-            <div id="upd-prog-bar" style="height:100%;width:0%;background:var(--primary);border-radius:9999px;transition:width 0.25s ease;"></div>
+            <div id="upd-prog-bar" style="height:100%;width:0%;background:var(--primary);border-radius:9999px;transition:width 0.35s cubic-bezier(0.22,1,0.36,1);"></div>
         </div>
         <div style="display:flex;justify-content:space-between;">
             <span id="upd-dl-size" style="font-size:0.68rem;color:var(--on-surface-variant);font-weight:500;font-variant-numeric:tabular-nums;"></span>

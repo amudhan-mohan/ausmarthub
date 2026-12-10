@@ -49,23 +49,50 @@ function selectHomeWeekDay(monIdx) {
 
 function getClassesForDayName(dayName) {
     if (typeof appClasses === "undefined" || !Array.isArray(appClasses)) return [];
+    const effectiveDay = (typeof getEffectiveDayName === "function") ? getEffectiveDayName(dayName) : dayName;
     let slots = [];
     appClasses.forEach(cls => {
-        if (cls.timetable && cls.timetable[dayName]) {
-            cls.timetable[dayName].forEach(slot => {
+        if (cls.timetable && cls.timetable[effectiveDay]) {
+            cls.timetable[effectiveDay].forEach(slot => {
                 slots.push({
                     className: cls.name,
                     subject: slot.subject,
                     room: slot.room,
                     start: slot.start,
                     end: slot.end,
-                    startMins: typeof timeToMins === "function" ? timeToMins(slot.start) : 0
+                    startMins: typeof timeToMins === "function" ? timeToMins(slot.start) : 0,
+                    endMins: typeof timeToMins === "function" ? timeToMins(slot.end) : 0
                 });
             });
         }
     });
     slots.sort((a, b) => a.startMins - b.startMins);
     return slots;
+}
+
+function renderTimetableSlideCard(c, badgeText, isHappeningNow, isSingle) {
+    const roomText = (c.room && String(c.room).trim()) ? String(c.room).trim() : "";
+    const widthCls = isSingle ? "min-w-full" : "min-w-[85%] snap-start shrink-0";
+    const cardBg = isHappeningNow
+        ? "background-color: var(--primary-container); color: var(--on-primary-container);"
+        : "background-color: var(--surface-container);";
+
+    return `
+        <div onclick="navigate('timetable')" class="${widthCls} p-3.5 rounded-2xl cursor-pointer active:opacity-85 transition-opacity" style="${cardBg}">
+            <div class="flex justify-between items-center gap-2 mb-1">
+                <span class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--primary);">
+                    ${isHappeningNow ? `<span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--primary);"></span>` : ""}
+                    <span>${badgeText}</span>
+                </span>
+                <span class="text-xs font-medium tabular-nums ${isHappeningNow ? 'px-2 py-0.5 rounded-full' : ''}"
+                    style="${isHappeningNow ? 'background-color: var(--stat-chip-bg); color: var(--on-primary-container);' : 'color: var(--on-surface-variant);'}">
+                    ${formatAMPM(c.start)} – ${formatAMPM(c.end)}
+                </span>
+            </div>
+            <h4 class="text-sm font-semibold leading-snug" style="${isHappeningNow ? '' : 'color: var(--on-surface);'}">${escapeHtml(c.className)}: ${escapeHtml(c.subject)}</h4>
+            ${roomText ? `<p class="text-xs mt-1 ${isHappeningNow ? 'opacity-80' : ''}" style="${isHappeningNow ? '' : 'color: var(--on-surface-variant);'}">Room: ${escapeHtml(roomText)}</p>` : ""}
+        </div>
+    `;
 }
 
 function generateTimetableWidgetHTML() {
@@ -95,49 +122,46 @@ function generateTimetableWidgetHTML() {
     // Build Up Next / Selected Day content
     let bodyHtml = "";
     if (isTodaySelected) {
-        let classesData = typeof getGlobalUpNext === "function" ? getGlobalUpNext() : { current: null, next: null };
-        if (classesData.current || classesData.next) {
-            if (classesData.current) {
-                let c = classesData.current;
-                bodyHtml += `
-                    <div onclick="navigate('timetable')" class="p-3.5 rounded-2xl cursor-pointer active:opacity-85 transition-opacity" style="background-color: var(--primary-container); color: var(--on-primary-container);">
-                        <div class="flex justify-between items-center gap-2 mb-1">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--primary);">
-                                <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--primary);"></span>
-                                <span>Happening Now</span>
-                            </span>
-                            <span class="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full" style="background-color: var(--stat-chip-bg); color: var(--on-primary-container);">
-                                ${formatAMPM(c.start)} – ${formatAMPM(c.end)}
-                            </span>
-                        </div>
-                        <h4 class="text-sm font-semibold leading-snug">${escapeHtml(c.className)}: ${escapeHtml(c.subject)}</h4>
-                        <p class="text-xs mt-1 opacity-80">Room: ${escapeHtml(c.room || "Main Hall")}</p>
-                    </div>
-                `;
-            }
-            if (classesData.next) {
-                let c = classesData.next;
-                bodyHtml += `
-                    <div onclick="navigate('timetable')" class="p-3.5 rounded-2xl cursor-pointer active:opacity-85 transition-opacity ${classesData.current ? 'mt-2' : ''}" style="background-color: var(--surface-container);">
-                        <div class="flex justify-between items-center gap-2 mb-1">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--primary);">Up Next</span>
-                            <span class="text-xs font-medium tabular-nums" style="color: var(--on-surface-variant);">
-                                ${formatAMPM(c.start)} – ${formatAMPM(c.end)}
-                            </span>
-                        </div>
-                        <h4 class="text-sm font-semibold leading-snug" style="color: var(--on-surface);">${escapeHtml(c.className)}: ${escapeHtml(c.subject)}</h4>
-                        <p class="text-xs mt-1" style="color: var(--on-surface-variant);">Room: ${escapeHtml(c.room || "TBA")}</p>
-                    </div>
-                `;
-            }
+        const now = new Date();
+        const nowMins = (now.getHours() * 60) + now.getMinutes();
+        const upcomingToday = getClassesForDayName(activeDay.fullName).filter(slot => slot.endMins > nowMins);
+
+        if (upcomingToday.length > 0) {
+            const isSingle = upcomingToday.length === 1;
+            let seenUpcoming = false;
+            const slidesHtml = upcomingToday.map(slot => {
+                const isNow = nowMins >= slot.startMins && nowMins <= slot.endMins;
+                let badge = "Later Today";
+                if (isNow) {
+                    badge = "Happening Now";
+                } else if (!seenUpcoming) {
+                    badge = "Up Next";
+                    seenUpcoming = true;
+                }
+                return renderTimetableSlideCard(slot, badge, isNow, isSingle);
+            }).join("");
+
+            bodyHtml = isSingle
+                ? slidesHtml
+                : `<div class="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide">${slidesHtml}</div>`;
         } else {
-            let currentDay = new Date().getDay();
+            let currentDay = now.getDay();
             let isWeekend = currentDay === 0 || currentDay === 6;
             bodyHtml = `
                 <div onclick="navigate('timetable')" class="p-3.5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer active:opacity-85 transition-opacity" style="background-color: var(--surface-container);">
-                    <div class="min-w-0">
-                        <h4 class="text-sm font-semibold" style="color: var(--on-surface);">${isWeekend ? 'Weekend Schedule' : 'No Classes Right Now'}</h4>
-                        <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">${isWeekend ? 'Enjoy your break or study ahead' : 'Tap to manage your timetable'}</p>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-semibold" style="color: var(--on-surface);">${isWeekend ? 'Weekend Schedule' : 'No Classes Right Now'}</h4>
+                            <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">${isWeekend ? 'Enjoy your break or study ahead' : 'Tap to manage your timetable'}</p>
+                        </div>
                     </div>
                     <span class="text-xs font-semibold shrink-0 px-3 py-1.5 rounded-full" style="background-color: var(--primary); color: var(--on-primary);">
                         View Schedule
@@ -148,25 +172,30 @@ function generateTimetableWidgetHTML() {
     } else {
         const daySlots = getClassesForDayName(activeDay.fullName);
         if (daySlots.length > 0) {
-            const first = daySlots[0];
-            bodyHtml = `
-                <div onclick="navigate('timetable')" class="p-3.5 rounded-2xl cursor-pointer active:opacity-85 transition-opacity" style="background-color: var(--surface-container);">
-                    <div class="flex justify-between items-center gap-2 mb-1">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--primary);">${activeDay.fullName} · ${daySlots.length} ${daySlots.length === 1 ? 'Class' : 'Classes'}</span>
-                        <span class="text-xs font-medium tabular-nums" style="color: var(--on-surface-variant);">
-                            ${formatAMPM(first.start)} – ${formatAMPM(first.end)}
-                        </span>
-                    </div>
-                    <h4 class="text-sm font-semibold leading-snug" style="color: var(--on-surface);">${escapeHtml(first.className)}: ${escapeHtml(first.subject)}</h4>
-                    <p class="text-xs mt-1" style="color: var(--on-surface-variant);">Room: ${escapeHtml(first.room || "TBA")}</p>
-                </div>
-            `;
+            const isSingle = daySlots.length === 1;
+            const slidesHtml = daySlots.map((slot, idx) =>
+                renderTimetableSlideCard(slot, `${activeDay.fullName} · ${idx + 1}/${daySlots.length}`, false, isSingle)
+            ).join("");
+
+            bodyHtml = isSingle
+                ? slidesHtml
+                : `<div class="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide">${slidesHtml}</div>`;
         } else {
             bodyHtml = `
                 <div onclick="navigate('timetable')" class="p-3.5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer active:opacity-85 transition-opacity" style="background-color: var(--surface-container);">
-                    <div class="min-w-0">
-                        <h4 class="text-sm font-semibold" style="color: var(--on-surface);">No classes on ${activeDay.fullName}</h4>
-                        <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">Tap to add or edit schedule</p>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background-color: var(--surface-high); color: var(--on-surface-variant);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-semibold" style="color: var(--on-surface);">No classes on ${activeDay.fullName}</h4>
+                            <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">Tap to add or edit schedule</p>
+                        </div>
                     </div>
                     <span class="text-xs font-semibold shrink-0 px-3 py-1.5 rounded-full" style="background-color: var(--secondary-container); color: var(--on-secondary-container);">
                         Schedule
@@ -199,43 +228,50 @@ setInterval(() => {
 
 function buildCgpaMiniBarsHTML(activeProfile) {
     let sems = (activeProfile && Array.isArray(activeProfile.semesters)) ? activeProfile.semesters : [];
-    let items = [];
-    if (sems.length > 0 && typeof calculateSemesterGPA === "function") {
-        const recent = sems.slice(-4);
-        const startIdx = Math.max(1, sems.length - recent.length + 1);
-        items = recent.map((sem, idx) => {
-            const raw = parseFloat(calculateSemesterGPA(sem.subjects));
-            const gpa = isNaN(raw) ? 0 : raw;
-            return {
-                label: `S${startIdx + idx}`,
-                gpa: gpa,
-                pct: Math.max(18, Math.min(100, Math.round((gpa / 10) * 100))),
-                isLatest: idx === recent.length - 1
-            };
-        });
-    } else {
-        items = [
-            { label: "S1", gpa: 0, pct: 28, isLatest: false },
-            { label: "S2", gpa: 0, pct: 36, isLatest: false },
-            { label: "S3", gpa: 0, pct: 44, isLatest: false },
-            { label: "S4", gpa: 0, pct: 52, isLatest: true }
-        ];
+    if (sems.length === 0 || typeof calculateProfileCGPA !== "function") {
+        return `
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-full tabular-nums whitespace-nowrap" style="background-color: var(--surface-container); color: var(--on-surface-variant);">
+                No data yet
+            </span>
+        `;
     }
 
-    return items.map(bar => `
-        <div class="flex flex-col items-center gap-1 flex-1">
-            <div class="w-full h-10 flex items-end justify-center">
-                <div class="w-full max-w-[22px] rounded-t-md transition-all"
-                    style="height: ${bar.pct}%; background-color: ${bar.isLatest ? 'var(--tertiary)' : 'var(--primary-container)'};">
+    const recent = sems.slice(-4);
+    const startIdx = Math.max(1, sems.length - recent.length + 1);
+    const items = recent.map((sem, idx) => {
+        const res = calculateProfileCGPA([sem]);
+        const raw = parseFloat(res);
+        const isRA = res === "RA";
+        const gpa = isNaN(raw) ? 0 : raw;
+        return {
+            label: `S${startIdx + idx}`,
+            gpaText: isRA ? "RA" : (gpa > 0 ? gpa.toFixed(2) : "0.00"),
+            pct: isRA ? 20 : (gpa > 0 ? Math.max(20, Math.min(100, Math.round((gpa / 10) * 100))) : 12),
+            isLatest: idx === recent.length - 1
+        };
+    });
+
+    return `
+        <div class="flex items-end gap-2 shrink-0">
+            ${items.map(bar => `
+                <div class="flex flex-col items-center gap-0.5 min-w-[28px]">
+                    <span class="text-[9px] font-semibold tabular-nums" style="color: ${bar.isLatest ? 'var(--tertiary)' : 'var(--on-surface-variant)'};">${bar.gpaText}</span>
+                    <div class="w-full h-8 flex items-end justify-center">
+                        <div class="w-full max-w-[20px] rounded-t-md transition-all"
+                            style="height: ${bar.pct}%; background-color: ${bar.isLatest ? 'var(--tertiary)' : 'var(--primary-container)'};">
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-semibold tabular-nums" style="color: ${bar.isLatest ? 'var(--tertiary)' : 'var(--on-surface-variant)'};">${bar.label}</span>
                 </div>
-            </div>
-            <span class="text-[10px] font-semibold tabular-nums" style="color: ${bar.isLatest ? 'var(--tertiary)' : 'var(--on-surface-variant)'};">${bar.label}</span>
+            `).join("")}
         </div>
-    `).join("");
+    `;
 }
 
 function renderHome() {
-    let activeProfile = (profiles && profiles.length > 0) ? profiles[0] : null;
+    let activeProfile = (typeof currentProfileIndex !== "undefined" && currentProfileIndex !== null && profiles && profiles[currentProfileIndex])
+        ? profiles[currentProfileIndex]
+        : ((profiles || []).find(p => Array.isArray(p.semesters) && p.semesters.length > 0) || (profiles && profiles[0]) || null);
     let pendingTasks = (assignments || []).filter(a => !a.completed).length;
     let noteCount = (notes || []).length;
     let overallCgpaStr = activeProfile ? calculateProfileCGPA(activeProfile.semesters) : "—";
@@ -381,7 +417,7 @@ function renderHome() {
                             <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">Semesters &amp; GPA trend</p>
                         </div>
                     </div>
-                    <div class="flex items-end gap-2 w-28 shrink-0">
+                    <div class="shrink-0">
                         ${buildCgpaMiniBarsHTML(activeProfile)}
                     </div>
                 </div>

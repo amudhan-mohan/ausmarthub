@@ -6,9 +6,9 @@
 
   ### An All-in-One Academic Productivity Suite for Annamalai University Students
 
-  [![Platform](https://img.shields.io/badge/Platform-Android_13--16_(API_35)-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/amudhan-mohan/ausmarthub)
+  [![Platform](https://img.shields.io/badge/Platform-Android_8--16_(API_26--36)-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/amudhan-mohan/ausmarthub)
   [![Cordova](https://img.shields.io/badge/Cordova--Android-15.1.0-E6E6E6?style=flat-square&logo=apachecordova&logoColor=black)](https://cordova.apache.org/)
-  [![Version](https://img.shields.io/badge/Version-v1.0.18-blue?style=flat-square)](https://github.com/amudhan-mohan/ausmarthub/releases)
+  [![Version](https://img.shields.io/badge/Version-v1.0.20-blue?style=flat-square)](https://github.com/amudhan-mohan/ausmarthub/releases)
   [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4.2-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
   [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
@@ -18,7 +18,7 @@
 
 ## 📖 About The Project
 
-**AU Smart Hub** is an offline-ready, high-performance academic productivity application designed specifically to empower students at **Annamalai University (Chidambaram)**. Powered by the **Apache Cordova Android 15.1.0** engine, a modular Vanilla JavaScript architecture, and styled with Tailwind CSS, the application consolidates semester GPA calculations, predictive goal setting, NPTEL course tracking, class timetables, smart notes, engineering calculators, and institutional information into a unified, glassmorphism-styled mobile experience with a GPU-accelerated motion system.
+**AU Smart Hub** is an offline-ready, Material Design 3 academic productivity application designed specifically to empower students at **Annamalai University (Chidambaram)**. Powered by the **Apache Cordova Android 15.1.0** engine, a modular Vanilla JavaScript architecture, and Tailwind CSS v4, the application consolidates semester GPA calculations, predictive goal setting, NPTEL course tracking, class timetables, smart notes, engineering calculators, an on-demand GeckoView Study Browser, and institutional information into a unified mobile experience with Apple-like fluid spring motion.
 
 ---
 
@@ -53,8 +53,9 @@
 ---
 
 ### 📅 Smart Planning & Schedule
-- **Interactive Timetable:** Real-time **"Happening Now"** period detection with live minute countdowns, ambient radar ring animations, **"Up Next"** class preview, and timetable management.
-- **Assignment Manager:** Due date tracking with priority tags (*Pending*, *Due Soon*, *Overdue*, *Completed*) and native background notification reminders.
+- **Interactive Home & This Week Slider:** Monday-first 7-day strip with live **"Happening Now"** and **"Up Next"** class cards in a horizontal snap-scrolling slider, displaying room numbers only when provided.
+- **Interactive Timetable & Saturday Day Order:** Full `Mon`–`Sat` schedule management plus a **Saturday Day Order (This Week Only)** option (`Own` or follow `Mon`–`Fri`) that automatically resets the following week and syncs with the Home screen slider.
+- **Assignment Manager:** Due-date tracking with priority tags (*Pending*, *Due Soon*, *Overdue*, *Completed*) and native background notification reminders.
 
 ---
 
@@ -72,7 +73,7 @@
   - **Persistent Solid Teardrop Handle:** Solid, tactile teardrop drag handle remains visible and responsive during interactions while only the caret dims.
   - **Synchronized Audio & Native Android Vibration:** Integrated `cordova-plugin-vibration` with calibrated mobile pulse durations (`22ms` digits, `30ms` operators, `48ms` equals, `double buzz` error) and synchronized keypress audio.
   - **History Reel:** Real-time interactive calculation history with tap-to-recall.
-- **Pro Scientific Calculator:** Full 50-button engineering layout featuring trigonometry, logarithms, powers, roots, factorials, and constants $\pi, e$ that automatically locks into landscape mode.
+- **Pro Scientific Calculator:** Full 50-button engineering layout featuring trigonometry, logarithms, powers, roots, factorials, and constants $\pi, e$ with native `SCREEN_ORIENTATION_SENSOR_LANDSCAPE` auto-rotation.
 
 ---
 
@@ -81,29 +82,24 @@
 
 ---
 
-### 🌐 AU In-App Browser
-- **Portal Shortcuts:** Quick access to the Annamalai University Examination Portal, DOTE, NPTEL, Swayam, and academic portals.
-- **Desktop Mode Toggle:** Switch between mobile and desktop viewports on demand via the 3-dot overflow menu.
+### 🌐 Study Browser (On-Demand GeckoView + Fallback)
+- **On-Demand Dynamic Feature Module (`:browser`):** Bundles Mozilla GeckoView (`153.0.20260810162159`) via Play Feature Delivery (`SplitInstallManager` + `SplitCompat`) so the base app download stays compact (~6.1 MB) and the browser engine downloads only when opened.
+- **Ad-Shield & uBlock Origin Integration:** Supports uBlock Origin WebExtension installation (`WebExtensionController.install`) with an **Ad blocking: On/Off** toggle, plus automatic fallback to `cordova-plugin-inappbrowser` with native network-level ad-host blocking (`patch_inappbrowser_adblock.js`) when the dynamic module is unavailable.
+- **Reader Mode & Academic Portals:** Clean distraction-free Reader Mode with font-size/theme controls, TTS playback, search engine switcher, bookmarks, and history sync.
 
 ---
 
 ## 🎨 UI/UX & Design System
 
-- **Modern Gesture Navigation (Android 13–16 & Samsung One UI):** Full edge-swipe back gesture support via AndroidX `OnBackPressedCallback`, `android:enableOnBackInvokedCallback="true"`, and history state synchronization.
-- **Two-Step Android Exit Flow:** Safe, deliberate exit handling — the first back gesture shows a non-intrusive toast (*"Press back again to exit"*), and a second deliberate back swipe (>450ms debounce) presents the exit confirmation modal.
-- **GPU-Accelerated Motion & Animation System (60/120 FPS):**
-  - **Spring Page Transitions (`pageSlideIn`):** Silky-smooth vertical lift and micro-scale spring physics (`cubic-bezier(0.16, 1, 0.3, 1)`).
-  - **Staggered Cascading Cards (`cardCascadeIn`):** Progressive entry delays across dashboard cards and tool modules.
-  - **Bottom Navigation Micro-Interactions:** Animated active indicator capsule pill (`.bottom-tab::after`), tactile icon bounce (`tabIconPop`), and active touch compression (`:active: scale(0.92)`).
-  - **Ambient Hero Aura Float (`bannerAuraFloat`):** Soft radial glow floating behind the header banner.
-  - **Live Academic Period Radar Ping (`liveRadarPing`):** Ambient radar indicator highlighting ongoing classes.
-  - **Spring Toast System (`toastSpringUp`):** Tactile spring pop notification banners with auto-dismiss.
-  - **Reduced Motion Support:** Respects system accessibility preferences via `@media (prefers-reduced-motion: reduce)`.
-- **Authentic Institutional Typography:** Stately Old English blackletter typography (`OldEnglish.ttf`) and native Tamil script bindings (`TamilFont.ttf`).
-- **Seamless Startup (No Cordova Logo):** Clean `#0d2540` launch screen transitioning directly into the signature HTML5 animated splash screen with pulsating rings and AU crest.
-- **Zero-Emoji Vector Policy:** 100% scalable SVG vector icons across the interface for consistent display across all Android vendor skins (Samsung One UI, VIVO Funtouch OS, Xiaomi MIUI, ColorOS, Stock Android).
-- **AU Brand Gradient:** Tailored deep navy to cyan gradient palette (`#0d2540` ➔ `#103654` ➔ `#1F618D` ➔ `#51A5D4`).
-- **Adaptive Theming:** System-aware Dark Mode and Light Mode with calibrated contrast ratios.
+- **Material Design 3 (Logo-Matched Palette):** Tonal elevation system derived from the AU Smart Hub crest — Deep Cerulean (`#005C8F` / `#7EC8F2`), Slate Secondary, and Warm Gold (`#8A6518` / `#E8C276`) across both Light and Dark themes (`[data-theme="dark"]`).
+- **M3 Bottom Navigation & Header:** 5-tab navigation bar (`Home`, `CGPA`, `Schedule`, `Notes`, `Tools`) with the signature `64px × 32px` pill indicator, matched outline/filled inline SVGs, and borderless circular header icon buttons.
+- **Apple-Like Fluid Spring Motion (60/120 FPS):**
+  - **iOS Sheet & Push Curves:** `cubic-bezier(0.32, 0.72, 0, 1)` and `cubic-bezier(0.22, 1, 0.36, 1)` with GPU `translate3d` page/card entrances, momentum scrolling, tactile press compression, and `prefers-reduced-motion` support.
+  - **Seamless Light/Dark Preload Splash:** Theme-matched splash screen with spring logo reveal and scale-fade transition into the app, plus a tokenized M3 Update sheet (`#upd-dialog`).
+- **Android 15/16 Dynamic System Bars:** Native `setSystemBars(isDark)` integration updating Cordova 15's `rootLayout`, `statusBarView`, and `WindowInsetsControllerCompat` so the status bar and bottom gesture bar match Light/Dark themes seamlessly.
+- **Direct Native Links & Email Chooser:** `<queries>` package visibility + native `openExternal()` (`ACTION_SENDTO` chooser for device email apps and instant `ACTION_VIEW` for GitHub/external URLs).
+- **Modern Gesture Navigation (Android 13–16 & Samsung One UI):** Full edge-swipe back gesture support via `OnBackPressedCallback`, `android:enableOnBackInvokedCallback="true"`, and a two-step exit confirmation flow.
+- **100% Offline-Safe Typography & Vector Icons:** Local `Roboto`, `TamilFont.ttf`, `OldEnglish.ttf`, `JetBrainsMono`, and inline 24×24 SVGs with `tabular-nums` on all numeric stats, GPAs, and timers.
 
 ---
 
@@ -111,9 +107,10 @@
 
 | Component | Technology | Description |
 |---|---|---|
-| **Mobile Runtime** | Apache Cordova (`cordova-android@15.1.0` / API 35 Ready) | Hybrid native container & modern Android 15/16 back gesture bridge |
-| **Frontend Core** | HTML5, Vanilla JavaScript (ES6+ Modular) | Lightweight, dependency-free application logic |
-| **Styling & Motion** | Tailwind CSS v4 + GPU Motion System Tokens | Curated design system with glassmorphic styling & spring physics |
+| **Mobile Runtime** | Apache Cordova (`cordova-android@15.1.0` / API 26–36) | Hybrid native container, Play Feature Delivery, & Android 13–16 back gesture bridge |
+| **Frontend Core** | HTML5, Vanilla JavaScript (ES6+ Modular) | Lightweight, 100% offline-safe application logic |
+| **Styling & Motion** | Tailwind CSS v4 + Material Design 3 Tokens | Logo-matched M3 palette, Light/Dark themes, & Apple-like spring physics |
+| **Browser Engine** | Mozilla GeckoView (`153.0`) + InAppBrowser | On-demand `:browser` dynamic feature module with InAppBrowser fallback |
 | **Math Engine** | 12-Significant-Digit Precision Math Engine | High-precision scientific calculations & floating-point sanitizer |
 | **Charts** | Chart.js | Dynamic academic performance graphs |
 | **Data Engine** | LocalStorage with JSON schema versioning | 100% offline, privacy-first local storage |
@@ -121,19 +118,25 @@
 
 ```
 ausmarthub/
-├── config.xml                  # Cordova configuration, permissions & plugins
-├── package.json                # Project dependencies & build scripts
-├── hooks/                      # Build automation hooks
-│   └── before_prepare/inject_version.js   # Syncs version from config.xml → app-version.js
-└── www/                        # Frontend application source
-    ├── index.html              # Main single-page application entry point
-    ├── fonts/                  # JetBrains Mono, Saira, TamilFont.ttf, and OldEnglish.ttf
-    ├── img/                    # Official AU logo, app icons & splash assets
-    ├── css/                    # input.css, style.css, and compiled output.css
-    └── js/                     # Modular JavaScript architecture
-        ├── main.js             # App bootstrap, event listeners & back handler
-        ├── core/               # globals, ui, router, notifications, app-version
-        └── tools/              # cgpa, timetable, notes, calculator, nptel, about, etc.
+├── config.xml                                  # Cordova configuration, permissions & plugins
+├── package.json                                # Project dependencies & build scripts
+├── release/                                    # Versioned release changelogs (v1.0.12 – v1.0.20)
+├── local-plugins/
+│   └── cordova-plugin-smarthub-browser/        # SplitInstallManager bridge & GeckoView BrowserActivity
+├── hooks/                                      # Build automation hooks
+│   ├── before_prepare/inject_version.js        # Syncs version from config.xml → app-version.js
+│   └── after_prepare/
+│       ├── add_browser_module.js               # Wires on-demand :browser dynamic feature module
+│       └── patch_inappbrowser_adblock.js       # Adds network-level ad-host blocking to InAppBrowser
+└── www/                                        # Frontend application source
+    ├── index.html                              # Main SPA entry point, splash screen & bottom nav
+    ├── fonts/                                  # JetBrains Mono, Saira, TamilFont.ttf, and OldEnglish.ttf
+    ├── img/                                    # Official AU logo, app icons & splash assets
+    ├── css/                                    # input.css, style.css (M3 tokens), and compiled output.css
+    └── js/                                     # Modular JavaScript architecture
+        ├── main.js                             # App bootstrap, event listeners & back handler
+        ├── core/                               # globals, ui, router, notifications, app-version
+        └── tools/                              # home, cgpa, timetable, notes, calculator, browser, etc.
 ```
 
 ---
@@ -190,6 +193,6 @@ Pre-compiled APK packages for Android are available on GitHub:
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details. Bundled Mozilla GeckoView components in the `:browser` module are licensed under the **Mozilla Public License 2.0 (MPL-2.0)**.
 
 Developed with ❤️ for Annamalai University students by **[Amudhan Mohan](https://amudhanmohan.in)**.
